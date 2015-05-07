@@ -1,10 +1,7 @@
+    Zewei Song
 
-***
+    University of Minnesota
 
-Zewei Song
+    Dept. Plant Pathology
 
-University of Minnesota
-
-Dept. Plant Pathology
-
-songzewei@outlook.com
+    songzewei@outlook.com
