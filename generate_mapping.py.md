@@ -8,4 +8,14 @@ An example sequence file may looks like:
 
 `SampleA_S12_L001_R1_001.fastq`
 
+The resulting mapping file is NOT a Qiime meta-mapping file, but can be easily converted to a Qiime mapping file with in a text editor or EXCEL.
 
+##### Usage
+
+`python generate_mapping.py -i input_folder -o output_mapping.txt`
+
+##### Arguments
+
+`-i` input folder that contains all raw sequence files
+
+`-o` output text file for the mapping
