@@ -57,4 +57,9 @@ Based on the length distribution in the report, we can pick a length to truncate
 
 ## 2. OTU Clustering
 
-With the cleaned data in a single FASTA file, we will dereplicate it. Dereplication will collapse identical sequences together in order to reduce to burden for OTU clustering. It is equivalent to a de novo OTU clustering at the similarity of 100%. 
+With the cleaned data in a single FASTA file, we will dereplicate it. Dereplication will collapse identical sequences together in order to reduce to burden for OTU clustering. It is equivalent to a de novo OTU clustering at the similarity of 100%.
+
+    bin/FAST/fast.py -dereplicate -i raw.qc.L200.fasta -o raw.qc.derep -t 4
+
+Two files will be generated:
+    * `raw.qc.derep.txt` is an OTU map in which each line contains the name of samples that have identical sequences. This map is in the same style as used by QIIME.
