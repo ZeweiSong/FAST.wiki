@@ -41,7 +41,7 @@ The 3' and 5' primers are specified using the -a and -g option, respectively. Re
 
 Filer sequences by max number of expected errors.
 
-    bin/vsearch --fastq_filter raw.cut.fastq --fastq_maxee 1 --fastaout raw.cut.trim.fasta --fasta_width
+    bin/vsearch --fastq_filter raw.cut.fastq --fastq_maxee 1 --fastaout raw.cut.trim.fasta --fasta_width 0
 
 Although we do not use UEASRCH, its document on [fastq_filter](http://www.drive5.com/usearch/manual/cmd_fastq_filter.html) is a good reference for expected errors.
 
