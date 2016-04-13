@@ -42,3 +42,16 @@ Filer sequences by max number of expected errors.
     bin/vsearch --fastq_filter raw.cut.fastq --fastq_maxee 1 --fastaout raw.cut.trim.fasta --fasta_width
 
 Although we do not use UEASRCH, its document on [fastq_filter](http://www.drive5.com/usearch/manual/cmd_fastq_filter.html) is a good reference for expected errors.
+
+We further clean our data by getting rid of sequences with ambiguous base and homopolyers longer than 9 bases (not include 9).
+
+    bin/FAST/fast.py -filter_seqs -i raw.cut.trim.fasta -o raw.cut.trim.N0.homop9.fasta -maxN 0 -maxhomop 9
+
+After filtering, let's get a report on the data:
+
+    bin/FAST/fast.py -stat_seqs -i raw.trim.N0.homop9.fasta -o qc_report.txt
+
+Based on the length distribution in the report, we can pick a length to truncate our sequences. Since current read length of Illumina can not cover all fungal species, truncating to a fixed length is often a better choice. For the example data set, cut at the length of 200 bp will keep ~80% sequences.
+
+    bin/FAST/fast.py -truncate_seqs -i raw.cut.trim.N0.homop9.fasta -l 200 -o raw.qc.L200.fasta
+
