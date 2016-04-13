@@ -4,6 +4,8 @@ Let's assume you have a working folder under this path:
 
 `~/data_set/`
 
+All the following command is executed under this folder.
+
 ## 1. FAST package
 
 Download the latest release of FAST package and move it to a bin folder.
