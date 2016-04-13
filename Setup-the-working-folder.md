@@ -18,9 +18,13 @@ Download the latest release of FAST package and move it to a bin folder.
     tar -xzf FAST_v1.0.tar.gz
     mv FAST-FAST_v1.0 bin/FAST
 
-You can try the FAST package by running:
+You can now summon the main FAST script "fast.py" using Python:
 
     python bin/fast.py -generate_mapping -h
+
+The script itself can also call Python, for example:
+
+    bin/fast.py -generate_mapping -h
 
 ## 2. cutadapt
 
