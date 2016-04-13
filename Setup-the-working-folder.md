@@ -58,6 +58,12 @@ Download the latest release of UNITE database. You may want to check their resou
 
 Now we can use the FASTA file to build a BLAST database for taxonomic assignment. But before that, I prefer to filter the UNITE records to get rid of any "unidentified" fungus.
 
+    python bin/FAST/fast.py -filter_database -i database/sh_general_release_s_31.01.2016.fasta -o database/unite_filter.fasta
+
+Then we can build the BLAST database
+
+    makeblastdb -in database/unite_filter.fasta -dbtype nucl -out database/unite_filter
+
     
 
 
