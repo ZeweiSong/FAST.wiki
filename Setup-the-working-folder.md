@@ -39,6 +39,27 @@ Download VSEARCH using wget. You may want to visit its release page and replace 
 
 If you are using a Mac, remember to download the Mac OS version of VSEARCH.
 
+## 4. BLAST
+
+Install BLAST using this command, or following its install instructin (http://www.ncbi.nlm.nih.gov/books/NBK52640/):
+
+    sudo apt-get ncbi-blast+
+
+BLAST should add itself to your environment path, so you don't need to copy it to your working folder.
+
+## 5. UNITE database
+
+Download the latest release of UNITE database. You may want to check their resource page and get the link to the latest update (https://unite.ut.ee/repository.php).
+
+    wget https://unite.ut.ee/sh_files/sh_general_release_s_31.01.2016.zip
+    mkdir database
+    tar <extract>
+    mv <move the FASTA file to the database folder>
+
+Now we can use the FASTA file to build a BLAST database for taxonomic assignment. But before that, I prefer to filter the UNITE records to get rid of any "unidentified" fungus.
+
+    
+
 
 
 
