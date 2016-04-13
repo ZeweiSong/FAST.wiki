@@ -33,7 +33,9 @@ Install cutadapt using pip. You can go to the installation instruction in the cu
     pip install --user --upgrade cutadapt
 
 The program will be install into `~/.local/bin`. You can summon in by using:
+
     ~/.local/bin/cutadapt --help
+
 You can also copy the executive to your working folder:
 
     cp ~/.local/bin/cutadapt ~/data_set/bin/
@@ -41,7 +43,7 @@ You can also copy the executive to your working folder:
 
 ## 3. VSEARCH
 
-Download VSEARCH using wget. You may want to visit its release page and replace the http link with the last release (https://github.com/torognes/vsearch/releases).
+Download VSEARCH using wget. You may want to visit its release page and replace the link with the last release (https://github.com/torognes/vsearch/releases).
 
     wget https://github.com/torognes/vsearch/releases/download/v1.10.2/vsearch-1.10.2-linux-x86_64.tar.gz
     tar -xzf vsearch-1.11.1-linux-x86_64.tar.gz
@@ -52,7 +54,7 @@ If you are using a Mac, remember to download the Mac OS version of VSEARCH.
 
 ## 4. BLAST
 
-Install BLAST using this command, or following its install instructin (http://www.ncbi.nlm.nih.gov/books/NBK52640/):
+Install BLAST using this command, or following its install instruction (http://www.ncbi.nlm.nih.gov/books/NBK52640/):
 
     sudo apt-get ncbi-blast+
     blastn -help
@@ -63,14 +65,16 @@ BLAST should add itself to your environment path, so you don't need to copy it t
 
 Download the latest release of UNITE database. You may want to check their resource page and get the link to the latest update (https://unite.ut.ee/repository.php).
 
-    wget https://unite.ut.ee/sh_files/sh_general_release_s_31.01.2016.zip
     mkdir database
-    tar <extract>
-    mv <move the FASTA file to the database folder>
+    wget https://unite.ut.ee/sh_files/sh_general_release_s_31.01.2016.zip
+    sudo apt-get install zip
+    unzip sh_general_release_s_31.01.2016.zip
+    mv sh_general_release_s_31.01.2016.fasta database/
+    rm -r developer/data
 
 Now we can use the FASTA file to build a BLAST database for taxonomic assignment. But before that, I prefer to filter the UNITE records to get rid of any "unidentified" fungus.
 
-    python bin/FAST/fast.py -filter_database -i database/sh_general_release_s_31.01.2016.fasta -o database/unite_filter.fasta
+    bin/FAST/fast.py -filter_database -i database/sh_general_release_s_31.01.2016.fasta -o database/unite_filter.fasta
 
 Then we can build the BLAST database
 
