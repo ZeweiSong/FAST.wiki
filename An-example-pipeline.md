@@ -25,3 +25,13 @@ Now we can rename all sequences with their corresponding sample name and a seria
 
     bin/FAST/fast.py -add_labels -m mapping.txt -i read1 -o read1_labeled -t 4
 
+`-t` sets the number of CPU to be used, usually it is 4 for an Intel i5 or i7 CPU.
+
+Merge all labeled sequences into a single FASTQ file:
+
+    bin/FAST/fast.py -merge_seqs -i read1_labeled -o raw.fastq
+
+Use cutadapt to remove PCR primers:
+    
+    bin/cutadapt raw.fastq -a GCATCGATGAAGAACGCAGC -g CTTGGTCATTTAGAGGAAGTAA -o raw.cut.fastq --time=
+
