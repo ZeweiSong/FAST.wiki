@@ -95,9 +95,31 @@ VSEARCH does not output OTU map, so we will use its UC style output to generate 
 We now have two sets of OTU maps with their corresponding sequences:
 
 Dereplicate map:
-# `raw.qc.derep.size2.txt`
-# `raw.qc.derep.size2.uchime.fasta`
+* `raw.qc.derep.size2.txt`
+* `raw.qc.derep.size2.uchime.fasta`
 
 OTU map:
-# `raw.qc.vsearch.txt`
-# `raw.qc.vsearch.fasta`
+* `raw.qc.vsearch.txt`
+* `raw.qc.vsearch.fasta`
+
+OTU map and its sequences contains information on how those dereplicated sequences cluster together. While Dereplicate map and its sequences contains information on the abundance (count) of each OTU in every sample. Combining them together will give us the OTU table.
+
+In FAST pipeline, I used a new style to combine OTU map and sequences into a single file. It is in JSON format that can be readily read into a Python dictionary. I'll have a page explaining this later.
+
+Combine the Dereplicate map and sequences:
+
+    bin/FAST/fast.py -generate_fast_map -map raw.qc.derep.size2.txt -seq raw.qc.derep.size2.uchime.fasta -o fast.derep.txt -derep
+
+Combine the OTU map and sequences:
+
+    bin/FAST/fast.py -generate_fast_map -map raw.qc.vsearch.txt -seq raw.qc.vsearch.fasta -o fast.otu.txt -otu
+
+Combine to FAST derep map and OTU map into a single hybrid:
+
+    bin/FAST/fast.py -combine_fast_map -derep_map fast.derep.txt -otu_map fast.otu.txt -o fast.hybrid.txt
+
+Rename the OTUs, so them will start with `OTU_`:
+
+    bin/FAST/fast.py -rename_otu_map -fast_map fast.hybrid.txt -o fast.hybrid.otu.txt
+
+Generate the OTU table from the FAST hybrid map:
