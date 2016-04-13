@@ -66,7 +66,17 @@ Then we can build the BLAST database
 
     makeblastdb -in database/unite_filter.fasta -dbtype nucl -out database/unite_filter
 
-    
+You should get three new files under the database folder, they consist the BLAST search database:
+
+    unite_filter.nhr
+    unite_filter.nin
+    unite_filter.nsq
+
+## 6. The example data set
+I have complied a small data set for quick testing of the FAST pipeline. This data set contains 25 FASTQ files, each is a random sampling of 10,000 sequences from a soil fungal data set. You can download the latest data set here (https://github.com/ZeweiSong/FAST_example/releases), or using this command:
+
+    wget https://github.com/ZeweiSong/FAST_example/archive/FAST_Fungi_ITS1_Read1_v1.0.tar.gz
+    tar xzy FAST_Fungi_ITS1_Read1_v1.0.tar.gz
 
 
 
