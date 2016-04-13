@@ -62,4 +62,7 @@ With the cleaned data in a single FASTA file, we will dereplicate it. Dereplicat
     bin/FAST/fast.py -dereplicate -i raw.qc.L200.fasta -o raw.qc.derep -t 4
 
 Two files will be generated:
-    * `raw.qc.derep.txt` is an OTU map in which each line contains the name of samples that have identical sequences. This map is in the same style as used by QIIME.
+
+* `raw.qc.derep.txt` is an OTU map in which each line contains the name of samples that have identical sequences. This map is in the same style as used by QIIME.
+* `raw.derep.fasta` is the dereplicated FASTA file, in which all sequences are unique.
+
