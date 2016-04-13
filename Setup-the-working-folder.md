@@ -8,7 +8,7 @@ All the following command is executed under this folder.
 
 ## 1. FAST package
 
-Download the latest release of FAST package and move it to a bin folder.
+Download the latest release of FAST package and move it to a bin folder. Make sure to check the FAST release page to get the link to its latest version (https://github.com/ZeweiSong/FAST/releases).
 
     cd ~
     mkdir data_set
