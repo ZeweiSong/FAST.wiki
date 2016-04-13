@@ -80,6 +80,13 @@ Then we can build the BLAST database
 
     makeblastdb -in database/unite_filter.fasta -dbtype nucl -out database/unite_filter
 
+You may see some error message like:
+
+    Error: (803.7) Blast-def-line-set.E.title
+    Bad char [0xEB] in VisibleString at byte 30
+
+This is due to non-English characters in the records. Those records are still include in the database.
+
 You should get three new files under the database folder, they consist the BLAST search database:
 
     unite_filter.nhr
