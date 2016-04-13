@@ -103,12 +103,20 @@ I have complied a small data set for quick testing of the FAST pipeline. This da
 
 If you want to use your own data, just put all the R1 FASTQ file in the folder `read1`. It is also possible to do pair-end merge. I will open a new page about this later.
 
-## 7. The structure of your working folder
+## 7. Clean up
+
+You can remove all compressed file now:
+
+    rm *.gz
+    rm *.zip
+
 Here is what you should get under your working folder:
 
     bin/
         FAST/
             lib/
+                __init__.py
+                ....
             fast.py
             ...
         cutadapt
@@ -118,6 +126,6 @@ Here is what you should get under your working folder:
         unite_filter.nin
         unite_filter.nsq
     read1/
-        1.fastq
-        2.fastq
+        13-2_S4_L001_R1_001.fastq
+        44-3_S8_L001_R1_001.fastq
         ...
