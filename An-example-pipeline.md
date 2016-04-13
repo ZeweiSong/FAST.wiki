@@ -79,3 +79,15 @@ Generate the corresponding FASTA file based on the new OTU map:
 Here the `-sizeout` option will add a size annotation to each sequence (`;size=XXX`). This is require by USEARCH for chimera checking and OTU clustering.
 
 _This is the point where you can stop FAST pipeline and plug the two files into QIIME._
+
+Remove chimeras by using the data itself as the reference.
+
+    bin/vsearch --uchime_denovo raw.qc.derep.size2.fasta --nonchimeras raw.qc.derep.size2.uchime.fasta --sizeout --fasta_width 0
+
+Use the single-pass, greedy star-clustering method in VSEARCH, `-id` sets the similarity to 97%:
+
+    bin/vsearch raw.qc.derep.size2.uchime.fasta --centroids raw.qc.vsearch.fasta --fasta_width 0 -id 0.97 --sizein --uc raw.qc.uc.txt
+
+VSEARCH does not output OTU map, so we will use its UC style output to generate one:
+
+    bin/FAST/fast.py -parse_uc_cluster -i raw.qc.uc.txt -o raw.qc.vsearch.txt
