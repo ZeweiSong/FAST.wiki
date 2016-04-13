@@ -8,6 +8,13 @@ For all FAST command, you can get help by using `-h` following the specific func
 
     bin/FAST/fast.py -generate_mapping -h
 
+I've saved all command line in this pipeline in a single batch file `example_pipeline.sh`. You can find the file here if you've already download the FAST package into the bin folder. Move that file into the working folder and run it will run the entire process in this page:
+
+    mv bin/FAST/example_pipeline.sh ./
+    ./example_pipeline.sh
+
+Also the entire process can be finished around 10-20 minutes, I highly recommend avoid to use `example_pipeline.sh` for the first time, and go over every command one at a time.
+
 ## 1. Quality Control
 
 Let go to our working folder and take a look:
