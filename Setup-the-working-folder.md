@@ -10,7 +10,9 @@ All the following command is executed under this folder.
 
 Download the latest release of FAST package and move it to a bin folder.
 
-    cd ~/data_set
+    cd ~
+    mkdir data_set
+    cd data_set
     mkdir bin
     wget <a link to the last release of FAST>
     mv <move the FAST folder under the bin folder>
@@ -37,7 +39,9 @@ You can also copy the executive to your working folder:
 Download VSEARCH using wget. You may want to visit its release page and replace the http link with the last release (https://github.com/torognes/vsearch/releases).
 
     wget https://github.com/torognes/vsearch/releases/download/v1.10.2/vsearch-1.10.2-linux-x86_64.tar.gz
-    mv <move the executive to the bin folder>
+    tar -xzf vsearch-1.11.1-linux-x86_64.tar.gz
+    mv vsearch-1.11.1-linux-x86_64/bin/vsearch bin/
+    rm -r vsearch-1.11.1-linux-x86_64/
 
 If you are using a Mac, remember to download the Mac OS version of VSEARCH.
 
@@ -46,6 +50,7 @@ If you are using a Mac, remember to download the Mac OS version of VSEARCH.
 Install BLAST using this command, or following its install instructin (http://www.ncbi.nlm.nih.gov/books/NBK52640/):
 
     sudo apt-get ncbi-blast+
+    blastn -help
 
 BLAST should add itself to your environment path, so you don't need to copy it to your working folder.
 
