@@ -77,8 +77,24 @@ I have complied a small data set for quick testing of the FAST pipeline. This da
 
     wget https://github.com/ZeweiSong/FAST_example/archive/FAST_Fungi_ITS1_Read1_v1.0.tar.gz
     tar xzy FAST_Fungi_ITS1_Read1_v1.0.tar.gz
+    mkdir read1
+    mv <move the data set to read1 folder>
 
+## 7. The structure of your working folder
+Here is what you should get under your working folder:
 
-
-
-
+    bin/
+        FAST/
+            lib/
+            fast.py
+            ...
+        cutadapt
+        vsearch
+    database/
+        unite_filter.nhr
+        unite_filter.nin
+        unite_filter.nsq
+    read1/
+        1.fastq
+        2.fastq
+        ...
