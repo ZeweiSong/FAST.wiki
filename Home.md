@@ -4,6 +4,8 @@ If this is your first time trying FAST, I recommend visiting [this page](https:/
 
 After setting up your working folder, you can follow [this example pipeline](https://github.com/ZeweiSong/FAST/wiki/An-example-pipeline) to process the example data set. The entire process should be finished in about 20 min.
 
-I'm continuing update this wiki to provide more detailed information. Please let me know if you any suggestion or want to help.
+I'm continuing update this wiki to provide more detailed information. Please let me know if you any suggestion or want to help. You can reach me with my email: `songzewei@outlook.com` or `songx208@umn.edu`.
+
+Thanks for using FAST!
 
 
