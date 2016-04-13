@@ -66,3 +66,16 @@ Two files will be generated:
 * `raw.qc.derep.txt` is an OTU map in which each line contains the name of samples that have identical sequences. This map is in the same style as used by QIIME.
 * `raw.derep.fasta` is the dereplicated FASTA file, in which all sequences are unique.
 
+These two files together contains the exactly same information as the cleaned raw data `raw.qc.L200.fasta`. But sometimes it is hard to keep track of both. That is why at the end of this pipeline, I merged the OTU map and FASTA file into a single FAST map. But at this point, we will still use two file separately.
+
+Singletons are highly possible to by artifacts, and getting rid of them will future reduce the file size:
+
+    bin/FAST/fast.py -filter_otu_map -i raw.qc.derep.txt -o raw.qc.derep.size2.txt -min_size 2
+
+Generate the corresponding FASTA file based on the new OTU map:
+
+    bin/FAST/fast.py -pick_seqs -i raw.qc.derep.fasta -map raw.qc.derep.size2.txt -o raw.qc.derep.size2.fasta -sizeout
+
+Here the `-sizeout` option will add a size annotation to each sequence (`;size=XXX`). This is require by USEARCH for chimera checking and OTU clustering.
+
+_This is the point where you can stop FAST pipeline and plug the two files into QIIME._
