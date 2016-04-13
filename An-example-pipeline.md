@@ -122,4 +122,22 @@ Rename the OTUs, so them will start with `OTU_`:
 
     bin/FAST/fast.py -rename_otu_map -fast_map fast.hybrid.txt -o fast.hybrid.otu.txt
 
-Generate the OTU table from the FAST hybrid map:
+Generate the OTU table from the FAST hybrid map, along with the representative sequences:
+
+    bin/FAST/fast.py -make_otu_table -fast_map fast.hybrid.otu.txt -o otu_table.txt -rep rep_seq.fasta
+
+Usually people will then rarefy the OTU table down to a certain depth (usually the lowest depth). In this pipeline, the rarefaction can be iterated multiple times for each sample, and the sample with medium OTU richness will be picked to include in the final OTU table. Rarefy the OTU table to certain depth with 1,000 iterations:
+
+    bin/FAST/fast.py -rarefy_otu_table -otu otu_table.txt -o otu.table.rare.txt -d 3000 -iter 1000 -t 4
+
+## 3. Taxonomic Assignment
+
+We can now BLAST the representative sequences against the [UNITE database](https://github.com/ZeweiSong/FAST/wiki/Setup-the-working-folder#5-unite-database) we built.
+
+    blastn -db database/unite_filter -query rep_seq.fasta -max_target_seqs 1 -outfmt "6 qseqid stitle qlen length pident evalue" -out taxonomy_blast.txt
+
+We then map the record to our OTU table, this could also be done using EXCEL or any method you prefer:
+
+    bin/FAST/assign_taxonomy.py -otu otu_table.rare.txt -tax taxonomy_blast.txt -o otu_table.rare.tax.txt
+
+Notice that I output some match score along with the taxa information. This will be helpful as a reference of assignment quality, but it will depend on the user to determine whether or not an OTU should be removed.
