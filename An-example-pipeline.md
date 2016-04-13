@@ -2,6 +2,8 @@ This is a typical FAST pipeline that can process raw FASTQ file into a rarefied 
 
 To begin with, I recommend you to read [this page](https://github.com/ZeweiSong/FAST/wiki/Setup-the-working-folder) about setting up the working environment first. There is an example data set that you can download for this pipeline (https://github.com/ZeweiSong/FAST_example/releases). If you following the [instruction](https://github.com/ZeweiSong/FAST/wiki/Setup-the-working-folder), you should have a working folder with everything all set for the commands in this page.
 
+I should point out that this is an demonstration pipeline to get people familiar with the workflow. The FAST package is very flexible to adapt to other program and help the users to form their own pipeline.
+
 For all FAST command, you can get help by using `-h` following the specific function. For example:
 
     bin/FAST/fast.py -generate_mapping -h
