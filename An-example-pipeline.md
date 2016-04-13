@@ -55,3 +55,6 @@ Based on the length distribution in the report, we can pick a length to truncate
 
     bin/FAST/fast.py -truncate_seqs -i raw.cut.trim.N0.homop9.fasta -l 200 -o raw.qc.L200.fasta
 
+## 2. OTU Clustering
+
+With the cleaned data in a single FASTA file, we will dereplicate it. Dereplication will collapse identical sequences together in order to reduce to burden for OTU clustering. It is equivalent to a de novo OTU clustering at the similarity of 100%. 
