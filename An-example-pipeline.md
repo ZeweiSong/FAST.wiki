@@ -33,5 +33,12 @@ Merge all labeled sequences into a single FASTQ file:
 
 Use cutadapt to remove PCR primers:
     
-    bin/cutadapt raw.fastq -a GCATCGATGAAGAACGCAGC -g CTTGGTCATTTAGAGGAAGTAA -o raw.cut.fastq --time=
+    bin/cutadapt raw.fastq -a GCATCGATGAAGAACGCAGC -g CTTGGTCATTTAGAGGAAGTAA -o raw.cut.fastq --time=2
 
+The 3' and 5' primers are specified using the -a and -g option, respectively. Remember to ask your sequencing facilities for the right primer sequences. The 3' primer need to be reverse compliment. The primers used here as example are ITS1F and ITS2 (which amplify the ITS1 region). `--time=2` tell cutadapt to check both primers, otherwise it will only check the one.
+
+Filer sequences by max number of expected errors.
+
+    bin/vsearch --fastq_filter raw.cut.fastq --fastq_maxee 1 --fastaout raw.cut.trim.fasta --fasta_width
+
+Although we do not use UEASRCH, its document on [fastq_filter](http://www.drive5.com/usearch/manual/cmd_fastq_filter.html) is a good reference for expected errors.
