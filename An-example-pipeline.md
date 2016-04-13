@@ -143,3 +143,11 @@ We then map the record to our OTU table, this could also be done using EXCEL or 
     bin/FAST/assign_taxonomy.py -otu otu_table.rare.txt -tax taxonomy_blast.txt -o otu_table.rare.tax.txt
 
 Notice that I output some match score along with the taxa information. This will be helpful as a reference of assignment quality, but it will depend on the user to determine whether or not an OTU should be removed.
+
+## 4. Structure of single OTU
+
+One information the FAST map keeps is the sample distribution in each dereplicate unit. This is useful for us to further break up a single OTU and take a look the abundance of its dereplciate sequnces in all samples.
+
+    bin/FAST/fast.py -otu_deconstruct -map fast.hybrid.otu.txt -o otu_deconstruct
+
+This command will generate many test file, each corresponding to a single OTU. within each file, you will see the abundance of all dereplicate unit in all samples along with their sequences. One of our data set suggest that some of the dereplciate unit represent different strains that differ in a single SNP, so taking a look at the detail structure of an OTU will provide us with additional information. I'll put up a page explaining this later.
