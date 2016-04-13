@@ -98,8 +98,10 @@ I have complied a small data set for quick testing of the FAST pipeline. This da
 
     wget https://github.com/ZeweiSong/FAST_example/archive/FAST_Fungi_ITS1_Read1_v1.0.tar.gz
     tar xzy FAST_Fungi_ITS1_Read1_v1.0.tar.gz
-    mkdir read1
-    mv <move the data set to read1 folder>
+    mv FAST_example-0.1/read1/ ./read1
+    rm -r FAST_example-0.1/
+
+If you want to use your own data, just put all the R1 FASTQ file in the folder `read1`. It is also possible to do pair-end merge. I will open a new page about this later.
 
 ## 7. The structure of your working folder
 Here is what you should get under your working folder:
