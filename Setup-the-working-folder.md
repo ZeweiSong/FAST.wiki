@@ -14,8 +14,9 @@ Download the latest release of FAST package and move it to a bin folder.
     mkdir data_set
     cd data_set
     mkdir bin
-    wget <a link to the last release of FAST>
-    mv <move the FAST folder under the bin folder>
+    wget https://github.com/ZeweiSong/FAST/archive/FAST_v1.0.tar.gz
+    tar -xzf FAST_v1.0.tar.gz
+    mv FAST-FAST_v1.0 bin/FAST
 
 You can try the FAST package by running:
 
