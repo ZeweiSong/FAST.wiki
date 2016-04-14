@@ -58,7 +58,7 @@ We further clean our data by getting rid of sequences with ambiguous base and ho
 
 After filtering, let's get a report on the data:
 
-    bin/FAST/fast.py -stat_seqs -i raw.trim.N0.homop9.fasta -o qc_report.txt
+    bin/FAST/fast.py -stat_seqs -i raw.cut.trim.N0.homop9.fasta -o qc_report.txt
 
 Based on the length distribution in the report, we can pick a length to truncate our sequences. Since current read length of Illumina can not cover all fungal species, truncating to a fixed length is often a better choice. For the example data set, cut at the length of 200 bp will keep ~80% sequences.
 
