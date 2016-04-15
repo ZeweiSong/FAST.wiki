@@ -135,6 +135,12 @@ Generate the OTU table from the FAST hybrid map, along with the representative s
 
     bin/FAST/fast.py -make_otu_table -fast_map fast.hybrid.otu.txt -o otu_table.txt -rep rep_seq.fasta
 
+Let's take a look at the sequencing depth and OTU count for each sample:
+
+    bin/FAST/fast.py -summary_otu_table -otu otu_table.txt -o otu_report.txt
+
+Open the text file `otu_report.txt` for a summary of your OTU table.
+
 Usually people will then rarefy the OTU table down to a certain depth (usually the lowest depth). In this pipeline, the rarefaction can be iterated multiple times for each sample, and the sample with medium OTU richness will be picked to include in the final OTU table. Rarefy the OTU table to certain depth with 1,000 iterations:
 
     bin/FAST/fast.py -rarefy_otu_table -otu otu_table.txt -o otu.table.rare.txt -d 3000 -iter 1000 -t 4
