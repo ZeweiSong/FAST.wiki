@@ -73,7 +73,7 @@ With the cleaned data in a single FASTA file, we will dereplicate it. Dereplicat
 Two files will be generated:
 
 * `raw.qc.derep.txt` is an OTU map in which each line contains the name of samples that have identical sequences. This map is in the same style as used by QIIME. Remember the dereplication is equivalent to a de novo OTU clustering at the simialrity of 100%.
-* `raw.derep.fasta` is the dereplicated FASTA file, in which all sequences are unique.
+* `raw.qc.derep.fasta` is the dereplicated FASTA file, in which all sequences are unique.
 
 These two files together contains the exactly same information as the cleaned raw data `raw.qc.L200.fasta`. But sometimes it is hard to keep track of both. That is why at the end of this pipeline, I merged the OTU map and FASTA file into a single FAST map. But at this point, we will still use two file separately.
 
