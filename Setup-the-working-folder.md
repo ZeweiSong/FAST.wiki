@@ -70,7 +70,7 @@ Download the latest release of UNITE database. You may want to check their resou
     sudo apt-get install zip
     unzip sh_general_release_s_31.01.2016.zip
     mv sh_general_release_s_31.01.2016.fasta database/
-    rm -r developer/data
+    rm -r developer
 
 Now we can use the FASTA file to build a BLAST database for taxonomic assignment. But before that, I prefer to filter the UNITE records to get rid of any "unidentified" fungus.
 
