@@ -1,5 +1,7 @@
 In order to use the FAST pipeline, you will need to install several program before hand. This page is a general guide for getting these program ready, including the FAST package. All the commands should work under Linux or Mac OS. For Windows user, cutadapt and VSEARCH currently don't have Windows version, but you can run the pipeline under a virtual machine.
 
+If you've already done so of just want to see what a pipeline looks like, go to [this page](https://github.com/ZeweiSong/FAST/wiki/An-example-pipeline).
+
 Let's assume you have a working folder under this path:
 
 `~/data_set/`
