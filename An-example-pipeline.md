@@ -95,7 +95,7 @@ Remove chimeras by using the data itself as the reference.
 
 Use the single-pass, greedy star-clustering method in VSEARCH, `-id` sets the similarity to 97%:
 
-    bin/vsearch raw.qc.derep.size2.uchime.fasta --centroids raw.qc.vsearch.fasta --fasta_width 0 -id 0.97 --sizein --uc raw.qc.uc.txt --threads 4
+    bin/vsearch --cluster_size raw.qc.derep.size2.uchime.fasta --centroids raw.qc.vsearch.fasta --fasta_width 0 -id 0.97 --sizein --uc raw.qc.uc.txt --threads 4
 
 VSEARCH does not output OTU map, so we will use its UC style output to generate one:
 
