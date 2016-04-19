@@ -153,7 +153,7 @@ We can now BLAST the representative sequences against the [UNITE database](https
 
 We then map the record to our OTU table, this could also be done using EXCEL or any method you prefer:
 
-    bin/FAST/assign_taxonomy.py -otu otu_table.rare.txt -tax taxonomy_blast.txt -o otu_table.rare.tax.txt
+    bin/FAST/fast.py -assign_taxonomy -otu otu_table.rare.txt -tax taxonomy_blast.txt -o otu_table.rare.tax.txt
 
 Notice that I output some match score along with the taxa information. This will be helpful as a reference of assignment quality, but it will depend on the user to determine whether or not an OTU should be removed.
 
