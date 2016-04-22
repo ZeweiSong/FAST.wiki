@@ -26,7 +26,7 @@ You should have a similar content like [this](https://github.com/ZeweiSong/FAST/
 
 All of our raw R1 FASTQ files (forward read on Illumia machine) are now in the `read1` folder. Let us generate a mapping file:
 
-    bin/FAST/fast.py -generate_mapping -i read
+    bin/FAST/fast.py -generate_mapping -i read1
 
 Take a look at the mapping file (by default it will be `mapping.txt`). The sample name is recognize by the first "_" (which means underscore should not be used to name your samples). This is the exactly same style used by QIIME.
 
