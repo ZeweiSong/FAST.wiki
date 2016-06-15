@@ -77,7 +77,7 @@ Two files will be generated:
 
 These two files together contains the exactly same information as the cleaned raw data `raw.qc.L200.fasta`. But sometimes it is hard to keep track of both. That is why at the end of this pipeline, I merged the OTU map and FASTA file into a single FAST map. But at this point, we will still use two file separately.
 
-Singletons are highly possible to by artifacts, and getting rid of them will future reduce the file size:
+Singletons are highly possible to be artifacts, and getting rid of them will future reduce the file size:
 
     bin/FAST/fast.py -filter_otu_map -i raw.qc.derep.txt -o raw.qc.derep.size2.txt -min_size 2
 
