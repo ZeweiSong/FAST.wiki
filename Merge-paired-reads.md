@@ -14,3 +14,4 @@ I have tested multiple program using several data set. These includes PandaSeq, 
     wget https://github.com/ZeweiSong/FAST_example/archive/v1.0.tar.gz
     tar xf v1.0.tar.gz
     mv FAST_example-v1.0/ITS1/ ./ITS1
+This is a small data set contains three samples, each was sequenced twice on a single MiSeq machine with a read length of 300 bp. The Read1 and Read2 sequences are in ITS1/read1 and ITS1/read2 folder respectively. I randomly picked 20,000 sequences from each raw file to reduce the size of the data. 
