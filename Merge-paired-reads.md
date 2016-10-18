@@ -1,3 +1,5 @@
+Scroll down to the first command if you want to skip the explanation part.
+
 With the improved read length in high throughput sequencing, it is possible now to merge the paired reads (read1 and read2) into full length amplicons. This merging process sometimes is called "assemble", but merge or pair-end merge is a better term since assemble often refers to genome assembly.
 
 One advantage of doing pair-end merge is that we can get full length amplicons. So we don't need to truncate our sequence to a fixed length. This also improve our alignment with the reference database.
