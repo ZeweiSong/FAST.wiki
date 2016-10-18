@@ -99,7 +99,7 @@ You should get three new files under the database folder, they consist the BLAST
 I have complied a small data set for quick testing of the FAST pipeline. This data set contains 25 FASTQ files, each is a random sampling of 10,000 sequences from a soil fungal data set. You can download the latest data set here (https://github.com/ZeweiSong/FAST_example/releases), or using this command:
 
     wget https://github.com/ZeweiSong/FAST_example/archive/FAST_Fungi_ITS1_Read1_v1.0.tar.gz
-    tar xzy FAST_Fungi_ITS1_Read1_v1.0.tar.gz
+    tar xf FAST_Fungi_ITS1_Read1_v1.0.tar.gz
     mv FAST_example-0.1/read1/ ./read1
     rm -r FAST_example-0.1/
 
