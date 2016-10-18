@@ -9,3 +9,9 @@ Another advantage is that the information in Read2 is being used. So in the over
 Although the famous USEARCH claimed that its algorithm is better than many others (http://www.drive5.com/usearch/manual/merge_bench.html), in my own testing on ITS1, ITS2, and 16S-V4 region, I found that [PEAR](http://sco.h-its.org/exelixis/web/software/pear/) performs equally well or better than USEARCH (version 8 and 9). In all of my testings, PEAR merged >90% of sequences, while in many cases USEARCH merged about 60%. The major reason is that by default, USEARCH discards a merged sequence if the overlapped region has more than 5 mis-matches. While this is a reasonable setting in dealing with fixed length amplicon, this is not appropriate for amplicons with varying length. Reads with longer overlap with have higher chance to have more mis-matches. After increase this setting from 5 to 20, USEARCH reaches the same recovery rate as PEAR.
 
 I have tested multiple program using several data set. These includes PandaSeq, PEAR, USEARCH, VSEARCH, mothur, BBMap, and Trimmomatic. Overall, PEAR returns with the best result. I wil put on the detail testing result later, but feel free to contact me if you want to discuss about this. For the example below, I will use PEAR.
+
+# 1. Download the example file
+
+    wget https://github.com/ZeweiSong/FAST_example/archive/v1.0.tar.gz
+    tar xf v1.0.tar.gz
+    mv FAST_example-v1.0/ITS1/ ./ITS1
