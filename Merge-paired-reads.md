@@ -14,5 +14,12 @@ I have tested multiple program using several data set. These includes PandaSeq, 
     wget https://github.com/ZeweiSong/FAST_example/archive/v1.0.tar.gz
     tar xf v1.0.tar.gz
     mv FAST_example-v1.0/ITS1/ ./ITS1
-This is a small data set contains three samples, each was sequenced twice on a single MiSeq machine with a read length of 300 bp. The Read1 and Read2 sequences are in ITS1/read1 and ITS1/read2 folder respectively. I randomly picked 20,000 sequences from each raw file to reduce the size of the data. 
+This is a small data set contains three samples, each was sequenced twice on a single MiSeq machine with a read length of 300 bp. The Read1 and Read2 sequences are in ITS1/read1 and ITS1/read2 folder respectively. I randomly picked 20,000 sequences from each raw file to reduce the size of the data. You need to have the FAST pipeline under the example folder.
 ## 2. Label and merge the files
+Get the mapping files:
+    cd ITS1
+    bin/FAST/fast.py -generate_mapping -i read1 -o read1_map.txt
+    bin/FAST/fast.py -generate_mapping -i read2 -o read2_map.txt
+Labels all the files:
+    bin/FAST/fast.py -add_labels -m read1_map.txt -i read1 -o read1_labeled -t 4
+    bin/FAST/fast.py -add_labels -m read2_map.txt -i read2 -o read2_labeled -t 4
