@@ -46,3 +46,9 @@ Here is part of the report of cutadapt:
       Read 1 with adapter:                  75,198 (62.7%)
       Read 2 with adapter:                  48,817 (40.7%)
     Pairs written (passing filters):       120,000 (100.0%)
+
+62.7% of Read1 sequences contains part of the Read2 sequencing primer. This means that 62.7% of the Read1 sequences actually cover the full length of our targeted amplicon (ITS1 in this example).
+
+Now we can pair the Read1 and Read2 sequences:
+
+    pear -f read1.cut.fastq -r read2.cut.fastq -o merge.pear
