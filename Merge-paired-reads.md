@@ -16,7 +16,7 @@ I have tested multiple program using several data set. These includes PandaSeq, 
     mv FAST_example-v1.0/ITS1/ ./ITS1
 This is a small data set contains three samples, each was sequenced twice on a single MiSeq machine with a read length of 300 bp. The Read1 and Read2 sequences are in ITS1/read1 and ITS1/read2 folder respectively. I randomly picked 20,000 sequences from each raw file to reduce the size of the data. You need to have the FAST pipeline under the example folder.
 
-Goto the PEAR release page and download its latest version (<http://sco.h-its.org/exelixis/web/software/pear/>). Unzip it and put the executive file under your working folder.
+Go to the PEAR release page and download its latest version (<http://sco.h-its.org/exelixis/web/software/pear/>). Unzip it and put the executive file under your working folder. I would go for the 64 bit one.
 
 ## 2. Label and merge the files
 Get the mapping files:
