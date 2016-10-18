@@ -10,8 +10,7 @@ Although the famous USEARCH claimed that its algorithm is better than many other
 
 I have tested multiple program using several data set. These includes PandaSeq, PEAR, USEARCH, VSEARCH, mothur, BBMap, and Trimmomatic. Overall, PEAR returns with the best result. I wil put on the detail testing result later, but feel free to contact me if you want to discuss about this. For the example below, I will use PEAR.
 
-# 1. Download the example file
-
+## 1. Download the example file
     wget https://github.com/ZeweiSong/FAST_example/archive/v1.0.tar.gz
     tar xf v1.0.tar.gz
     mv FAST_example-v1.0/ITS1/ ./ITS1
