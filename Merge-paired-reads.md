@@ -52,3 +52,15 @@ Here is part of the report of cutadapt:
 Now we can pair the Read1 and Read2 sequences:
 
     pear -f read1.cut.fastq -r read2.cut.fastq -o merge.pear
+
+Here is the report from PEAR:
+
+    Assembled reads ...................: 113,767 / 120,000 (94.806%)
+    Discarded reads ...................: 0 / 120,000 (0.000%)
+    Not assembled reads ...............: 6,233 / 120,000 (5.194%)
+    Assembled reads file...............: merge.pear.fastq.assembled.fastq
+    Discarded reads file...............: merge.pear.fastq.discarded.fastq
+
+94.8% of sequences have been merged and can be used for downstream quality control and OTU clustering.
+Unassembled forward reads file.....: merge.pear.fastq.unassembled.forward.fastq
+Unassembled reverse reads file.....: merge.pear.fastq.unassembled.reverse.fastq
