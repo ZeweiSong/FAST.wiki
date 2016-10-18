@@ -31,3 +31,18 @@ Merge all Read1 and Read2 files:
 
     bin/FAST/fast.py -merge_seqs -i read1_labeled -o read1.fastq
     bin/FAST/fast.py -merge_seqs -i read2_labeled -o read2.fastq
+
+## 3. Remove adapters and merge
+Use cutadapt to trim off adapters:
+See [this page](https://github.com/ZeweiSong/FAST/wiki/Setup-the-working-folder#2-cutadapt) for install cutadapt.
+
+    cutadapt -a CTGTCTCTTATACACATCTCCGAGCCCACGAGAC -A CTGTCTCTTATACACATCTGACGCTGCCGACGA -o read1.cut.fastq -p read2.cut.fastq read1.fastq read2.fastq
+
+The sequences specified using "-a" and "-A" are the universal sequencing primer from Illumina. Change it if you are using a different sequencing primers. I would recommend checking with your sequencing agent to confirm the sequencing protocol.
+
+Here is part of the report of cutadapt:
+
+    Total read pairs processed:            120,000
+      Read 1 with adapter:                  75,198 (62.7%)
+      Read 2 with adapter:                  48,817 (40.7%)
+    Pairs written (passing filters):       120,000 (100.0%)
