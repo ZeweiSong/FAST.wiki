@@ -76,6 +76,20 @@ Download the latest release of UNITE database. You may want to check their resou
     mv sh_general_release_22.08.2016.fasta database/
     rm -r developer
 
+## 6. The example data set
+I have complied several small data sets for quick testing of the FAST pipeline. You can download the latest data set here (https://github.com/ZeweiSong/FAST_example/releases), or using this command:
+
+    wget https://github.com/ZeweiSong/FAST_example/archive/v1.0.tar.gz
+    tar xf v1.0.tar.gz
+
+In the folder FAST_example-1.0 there are several mini data set.
+
+`ITS1` is an ITS1 data set containing six soil samples. It was used in [this pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS1-Pipeline-Using-Both-Reads).
+
+`ITS2` is a similar ITS2 data set containing the exact sample soil samples.
+
+If you want to use your own data, just put all the R1 FASTQ files in the folder "read1", and all the R2 FASTQ files in "read2". Follow [the ITS1 pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS1-Pipeline-Using-Both-Reads) for process pair-end merged sequences.
+
 ## 7. BLAST
 
 BLAST is not not used in my latest pipeline.
@@ -104,20 +118,6 @@ You should get three new files under the database folder, they consist the BLAST
     unite.nin
     unite.nsq
 
-## 6. The example data set
-I have complied several small data sets for quick testing of the FAST pipeline. You can download the latest data set here (https://github.com/ZeweiSong/FAST_example/releases), or using this command:
-
-    wget https://github.com/ZeweiSong/FAST_example/archive/v1.0.tar.gz
-    tar xf v1.0.tar.gz
-
-In the folder FAST_example-1.0 there are several mini data set.
-
-_**ITS1**_ is an ITS1 data set containing six soil samples. It was used in [this pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS1-Pipeline-Using-Both-Reads).
-
-`**ITS2**` is a similar ITS2 data set containing the exact sample soil samples.
-
-If you want to use your own data, just put all the R1 FASTQ files in the folder "read1", and all the R2 FASTQ files in "read2". Follow [the ITS1 pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS1-Pipeline-Using-Both-Reads) for process pair-end merged sequences.
-
 ## 8. Clean up
 
 You can remove all compressed file now:
@@ -144,3 +144,6 @@ Here is what you should get under your working folder:
         13-2_S4_L001_R1_001.fastq
         44-3_S8_L001_R1_001.fastq
         ...
+    ITS1/
+        read1/
+        read2/
