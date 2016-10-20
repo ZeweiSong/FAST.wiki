@@ -96,6 +96,8 @@ Each point represent sequences with a certain length, and is colored. We can see
 
 ![](https://s18.postimg.org/ftg7hcrh5/Fig_2_Usearch_increased.jpg)
 
+How about the 5% unassembled reads? These could be real amplicons that have long ITS1 region, but I've noticed that the quality is much lower for these reads comparing to the total reads, so this could also be sequencing error.
+
 ## 4. Is the read length enough?
 
 Let take a look the length distribution of ITS1 region in the UNITE database. The ITS1 and ITS2 region of all sequences in UNITE were predicted using ITSx. This is the length distribution of ITS1 in UNITE:
