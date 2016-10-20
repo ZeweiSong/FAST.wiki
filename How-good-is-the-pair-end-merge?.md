@@ -1,4 +1,5 @@
 Using the example ITS1 dataset, let’s do pair-end merge using PEAR and USEARCH (version 9).
+
 ## 1. Label and merge files
 
     fast.py -generate_mapping -i read1 -o read1_map.txt
@@ -8,7 +9,7 @@ Using the example ITS1 dataset, let’s do pair-end merge using PEAR and USEARCH
     fast.py -add_labels -m read2_map.txt -i read2 -o read2_labeled -t 4
 
     fast.py -merge_seqs -i read1_labeled -o read1.fastq
-fast.py -merge_seqs -i read2_labeled -o read2.fastq
+    fast.py -merge_seqs -i read2_labeled -o read2.fastq
 
 ## 2. Remove sequencing primers
     cutadapt -a CTGTCTCTTATACACATCTCCGAGCCCACGAGAC -A CTGTCTCTTATACACATCTGACGCTGCCGACGA -o read1.cut.fastq -p read2.cut.fastq read1.fastq read2.fastq
@@ -94,3 +95,9 @@ Here is what PEAR compare to default USEARCH setting:
 Each point represent sequences with a certain length, and is colored. We can see USEARCH have lower number of assembled sequences at higher length, this makes sense. The numbers were much closer to that of PEAR when we increase the tolerant threshold of USEARCH:
 
 ![](https://s18.postimg.org/ftg7hcrh5/Fig_2_Usearch_increased.jpg)
+
+## 4. Is the read length enough?
+
+Let take a look the length distribution of ITS1 region in the UNITE database. The ITS1 and ITS2 region of all sequences in UNITE were predicted using ITSx.
+
+![](https://s5.postimg.org/41uwzzmav/Fig_3_ITS1_length_distribution.jpg)
