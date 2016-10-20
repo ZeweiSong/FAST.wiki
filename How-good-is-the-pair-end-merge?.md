@@ -91,3 +91,6 @@ Here is what PEAR compare to default USEARCH setting:
 
 ![](https://s15.postimg.org/3ti0arg9n/Fig_1_Usearch_default.jpg)
 
+Each point represent sequences with a certain length, and is colored. We can see USEARCH have lower number of assembled sequences at higher length, this makes sense. The numbers were much closer to that of PEAR when we increase the tolerant threshold of USEARCH:
+
+![](https://s18.postimg.org/ftg7hcrh5/Fig_2_Usearch_increased.jpg)
