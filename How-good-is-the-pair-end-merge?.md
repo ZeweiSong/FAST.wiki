@@ -30,8 +30,8 @@ Pair-end merge using PEAR (default setting):
 
 Take a look at its report:
 
-        Assembled reads ...................: 113,767 / 120,000 (94.806%)
-        Discarded reads ...................: 0 / 120,000 (0.000%)
+    Assembled reads ...................: 113,767 / 120,000 (94.806%)
+    Discarded reads ...................: 0 / 120,000 (0.000%)
     Not assembled reads ...............: 6,233 / 120,000 (5.194%)
 
 PEAR assembled 94.8% of sequences. PEAR cannot find a good alignment for the other 5.2% sequences.
@@ -130,9 +130,9 @@ Pair-end merge using PEAR (default setting):
 
 We got 98.5% sequences merged, this is better than that of ITS1 dataset:
 
-Assembled reads ...................: 118,198 / 120,000 (98.498%)
-Discarded reads ...................: 0 / 120,000 (0.000%)
-Not assembled reads ...............: 1,802 / 120,000 (1.502%)
+    Assembled reads ...................: 118,198 / 120,000 (98.498%)
+    Discarded reads ...................: 0 / 120,000 (0.000%)
+    Not assembled reads ...............: 1,802 / 120,000 (1.502%)
 
 Let's compare quality of original reads with the not assembled reads:
 
@@ -152,4 +152,4 @@ Read2 not assembled reads, the quality of these reads are really bad!
 
 ![](https://s5.postimg.org/utb4ymxt3/Read2_notassembled.jpg)
 
-Based on these quality profile, it is highly possible that the majority of these 1.5% sequences are bad in their quality, especially in Read2. With too many error, it is not possible to find a merge. There is still chance that true ITS2 segments are present in these sequences, but should be in a much lower amount. These sequences are high possible to be discarded if we only use Read1 data and perform a quality trimming.
+Based on these quality profile, it is highly possible that the majority of these 1.5% sequences are bad reads instead of true sequences, especially for the Read2 data. With too many error, it is not possible to find an alignment. There is still chance that true ITS2 segments are present in these sequences, but should be in a much lower amount. These sequences are high possible to be discarded or be trimmer to a very short length if we only use Read1 data and perform a quality trimming.
