@@ -82,3 +82,12 @@ It is now getting similar result as PEAR, 89.7% sequences were assembled.
           0.58  Mean fwd expected errors
           3.73  Mean rev expected errors
           0.10  Mean merged expected errors
+
+***
+
+Another question is that are PEAR and USEARCH generate same assembled sequences? It is a daunting task to compare every single sequences (but is also interesting!), so let's just compare the number of sequences assembled divided by sequence length.
+
+Here is what PEAR compare to default USEARCH setting:
+
+![](https://s10.postimg.org/8qeuwejcp/Fig_1_Usearch_default.jpg)
+***
