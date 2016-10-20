@@ -61,4 +61,22 @@ Well, only 66.3% of sequences have been assembled by USEARCH. However, another 2
 
 What if we increase the tolerant threshold of USEARCH? We now set fastq_maxdiffpc as 10, which means the percentage of mismatches can be 10% of the overlap region. We also set the fastq_maxdiffs 300 to eliminate the absolute count of mismatches.
 
-    usearch9 -fastq_mergepairs read1.cut.fastq -reverse read2.cut.fastq -fastqout merge.usearch2.fastq -fastq_maxdiffpct 10 -fastq_maxdiffs 300 
+    usearch9 -fastq_mergepairs read1.cut.fastq -reverse read2.cut.fastq -fastqout merge.usearch2.fastq -fastq_maxdiffpct 10 -fastq_maxdiffs 300
+
+It is now getting similar result as PEAR, 89.7% sequences were assembled.
+
+    Totals:
+        120000  Pairs (120.0k)
+        107615  Merged (107.6k, 89.68%)
+         27972  Alignments with zero diffs (23.31%)
+          6185  Too many diffs (> 300) (5.15%)
+            17  Fwd too short (< 64) after tail trimming (0.01%)
+             4  Rev too short (< 64) after tail trimming (0.00%)
+          6179  No alignment found (5.15%)
+             0  Alignment too short (< 16) (0.00%)
+         37617  Staggered pairs (31.35%) merged & trimmed
+        272.51  Mean alignment length
+        291.20  Mean merged length
+          0.58  Mean fwd expected errors
+          3.73  Mean rev expected errors
+          0.10  Mean merged expected errors
