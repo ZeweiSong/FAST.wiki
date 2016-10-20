@@ -98,13 +98,15 @@ Each point represent sequences with a certain length, and is colored. We can see
 
 ## 4. Is the read length enough?
 
-Let take a look the length distribution of ITS1 region in the UNITE database. The ITS1 and ITS2 region of all sequences in UNITE were predicted using ITSx.
+Let take a look the length distribution of ITS1 region in the UNITE database. The ITS1 and ITS2 region of all sequences in UNITE were predicted using ITSx. This is the length distribution of ITS1 in UNITE:
 
 ![](https://s5.postimg.org/41uwzzmav/Fig_3_ITS1_length_distribution.jpg)
 
 The sequencing primers UMGC used for ITS1 region are ITS1F and ITS2. Including primers, there are a 67 bp and 49 bp conservative region at the head and tail of each sequence that represent SSU and 5.8 region. These 67 bp head and 49 bp has been confirmed by ITSx in the same way we cut the UNITE sequences.
 
-So for a HiSeq 250 bp run, if we assume a minimum overlap of 20 bp, after cutting the conservtive head and tail, we end up with a maximum length of 364 bp (250 + 250 -20 -67 -49 = 364). There are 52,961 sequences in UNITE that has ITS1 identified, and 52,268 (98.6%) has a length less than 364 bp. In another word, we are going to miss 693 species in the UNITE database. It would be interesting to see who they are.
+For a HiSeq 250 bp run, if we assume a minimum overlap of 20 bp, after cutting the conservative head and tail, we end up with a maximum length of 364 bp (250 + 250 -20 -67 -49 = 364). There are 52,961 sequences in UNITE that has ITS1 identified, and 52,268 (98.6%) has a length less than 364 bp. In another word, we are going to miss 693 species in the UNITE database. It would be interesting to see who they are.
+
+If MiSeq 300 bp was used, we will be identified 52,624 (99.4%) species in UNITE.
 
 I've also noticed that some species have multiple records in UNITE and have different length of ITS1, for example, there are three Cantharellus cibarius with differnt ITS1 length:
 
@@ -113,3 +115,7 @@ I've also noticed that some species have multiple records in UNITE and have diff
     Cantharellus_cibarius|DQ200926|SH181064.07FU       799	          323	     200
     Cantharellus_cibarius|KF636761|SH004564.07FU       554	          141	     200
     Cantharellus_cibarius|AB453024|SH024008.07FU       324	          170	     199
+
+Are these species with different ITS1, or sequencing error? 98 or 99% seems high, but this is an open question left to the user whether or not to use pair-end merge.
+
+## 5. How about ITS2 region?
