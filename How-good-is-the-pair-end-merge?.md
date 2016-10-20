@@ -55,3 +55,8 @@ Here is the report from USEARCH:
           2.51  Mean rev expected errors
           0.04  Mean merged expected errors
 
+Well, only 66.3% of sequences have been assembled by USEARCH. However, another 28.53% have also been assembled, but were discarded because there are too many mismatches in the overlap region. By default, USEARCH discard an assembled sequence if the mismatches are more than 5. If we open the "tab.usearch.txt", we can see that many assembled sequences have overlap longer than 200 bp. With more than 2/3 of our read length being overlapped, it is better to tolerant more mismatches (most of them coming from the lower quality Read2), and correct those bases with Read1 information. 
+
+What if we increase the tolerant threshold of USEARCH? We now set fastq_maxdiffpc as 10, which means the percentage of mismatches can be 10% of the overlap region. We also set the fastq_maxdiffs 300 to eliminate the absolute count of mismatches.
+
+    usearch9 -fastq_mergepairs read1.cut.fastq -reverse read2.cut.fastq -fastqout merge.usearch2.fastq -fastq_maxdiffpct 10 -fastq_maxdiffs 300 
