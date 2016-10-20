@@ -10,9 +10,24 @@ You can download my example ITS1 dataset for testing. This data set contains six
 
 The Read1 and Read2 files are in the two folders.
 
-Follow [this page](https://github.com/ZeweiSong/FAST/wiki/Setup-the-working-folder) to set up the FAST package, cutadapt, Vsearch.
+Follow [this page](https://github.com/ZeweiSong/FAST/wiki/Setup-the-working-folder) to set up the FAST package, cutadapt, Vsearch, and PEAR in your working folder.
 
 ## 1. Label and merge all sequencing files.
+
+Generate sample mapping files for both reads:
+
+    fast.py -generate_mapping -i read1 -o read1_map.txt
+    fast.py -generate_mapping -i read2 -o read2_map.txt
+
+Add labels to all sequences. The label style is "LableName_Number". Number is consecutive number starting from 0 for each sample (file). This is compatible style to Qiime.
+
+    fast.py -add_labels -m read1_map.txt -i read1 -o read1_labeled -t 4
+    fast.py -add_labels -m read2_map.txt -i read2 -o read2_labeled -t 4
+
+Merge all labeled sequences:
+
+    fast.py -merge_seqs -i read1_labeled -o read1.fastq
+    fast.py -merge_seqs -i read2_labeled -o read2.fastq
 
 ## 2. Trim off sequencing primers.
 
