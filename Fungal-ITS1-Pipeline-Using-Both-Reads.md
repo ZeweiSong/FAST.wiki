@@ -16,30 +16,114 @@ Follow [this page](https://github.com/ZeweiSong/FAST/wiki/Setup-the-working-fold
 
 Generate sample mapping files for both reads:
 
-    fast.py -generate_mapping -i read1 -o read1_map.txt
-    fast.py -generate_mapping -i read2 -o read2_map.txt
+    bin/FAST/fast.py -generate_mapping -i read1 -o read1_map.txt
+    bin/FAST/fast.py -generate_mapping -i read2 -o read2_map.txt
 
 Add labels to all sequences. The label style is "LableName_Number". Number is consecutive number starting from 0 for each sample (file). This is compatible style to Qiime.
 
-    fast.py -add_labels -m read1_map.txt -i read1 -o read1_labeled -t 4
-    fast.py -add_labels -m read2_map.txt -i read2 -o read2_labeled -t 4
+    bin/FAST/fast.py -add_labels -m read1_map.txt -i read1 -o read1_labeled -t 4
+    bin/FAST/fast.py -add_labels -m read2_map.txt -i read2 -o read2_labeled -t 4
 
 Merge all labeled sequences:
 
-    fast.py -merge_seqs -i read1_labeled -o read1.fastq
-    fast.py -merge_seqs -i read2_labeled -o read2.fastq
+    bin/FAST/fast.py -merge_seqs -i read1_labeled -o read1.fastq
+    bin/FAST/fast.py -merge_seqs -i read2_labeled -o read2.fastq
 
 ## 2. Trim off sequencing primers.
 
+The two sequences are the universal sequencing primers from Illumina, remember to change them if you are using a different protocol (check with your agent).
+
+    cutadapt -a CTGTCTCTTATACACATCTCCGAGCCCACGAGAC -A CTGTCTCTTATACACATCTGACGCTGCCGACGA -o read1.cut.fastq -p read2.cut.fastq read1.fastq read2.fastq
+
+Here is the report of cutadapt:
+
+    Total read pairs processed:            120,000
+      Read 1 with adapter:                  75,198 (62.7%)
+      Read 2 with adapter:                  48,817 (40.7%)
+    Pairs written (passing filters):       120,000 (100.0%)
+
+62.7% of Read1 sequences contains part of the Read2 sequencing primer. This means that 62.7% of the Read1 sequences actually cover the full length of our targeted amplicon (ITS1 in this example).
+
 ## 3. Merge Read1 and Read2 sequences.
+Now we can merge both reads together using PEAR:
+
+    pear -f read1.cut.fastq -r read2.cut.fastq -o merge.pear
+
+    Assembled reads ...................: 113,767 / 120,000 (94.806%)
+    Discarded reads ...................: 0 / 120,000 (0.000%)
+    Not assembled reads ...............: 6,233 / 120,000 (5.194%)
+
+We kept 94.8% sequences.
 
 ## 4. Remove SSU and 5.8S.
 
+The PCR primer we used for this data set are ITS1F and ITS2. So after these primers, we will get part of SSU at the head, and 5.8S at the tail of our ITS1 amplicon. It is important to trim off these two region since they are highly conservative, and will influence our OTU clustering. Also, the reference database - UNITE also trim their record using ITSx. This means that UNITE does not contain any SSU or LSU sequences. So it is reasonable that for ITS1, we at least trim off its SSU head, since SSU will never align to UNITE database during taxonomy assignment.
+
+We can first get a consensus of the frequency of nucleotide from head and tail:
+
+    bin/FAST/fast.py -nucl_freq -i merge.pear.assembled.fastq -o merge.pear.head.txt
+    bin/FAST/fast.py -nucl_freq -i merge.pear.assembled.fastq -o merge.pear.tail.txt -tail
+
+Open these two files in EXCEL and checking the nucleotide frequency. Usually the frequency is higher than 90% at the beginning and dropped after it reach the ITS region. After examining several different data set, the sequence we used to trim are:
+
+Head sequence (SSU): <CTTGGTCATTTAGAGGAAGTAAAAGTCGTAACAAGGTTTCCGTAGGTGAACCTGCGGAAGGATCATT>
+Tail sequence (5.8S in reverse complement): <AACTTTCAACAACGGATCTCTTGGYTCTSGCATCGATGAAGAACGCAGC>
+
+We first trim off the head using 5' anchor in cutadapt, only sequences with the SSU head were kept:
+
+    cutadapt -g ^CTTGGTCATTTAGAGGAAGTAAAAGTCGTAACAAGGTTTCCGTAGGTGAACCTGCGGAAGGATCATT -o merge.pear.its1.cut_f.fastq merge.pear.its1.fastq --discard-untrimmed
+
+99.3% sequences left:
+    Total reads processed:                 113,767
+    Reads with adapters:                   112,920 (99.3%)
+    Reads written (passing filters):       113,767 (100.0%)
+
+We then trim off the tail from the previous file, and also only kept sequences with the 5.8S tail (set as 3' anchor):
+    cutadapt -a AACTTTCAACAACGGATCTCTTGGYTCTSGCATCGATGAAGAACGCAGC$ -o merge.pear.its1.cut_fr.fastq merge.pear.its1.cut_f.fastq --discard-untrimmed
+
+We still kept a decent amount of sequences:
+    Total reads processed:                 112,920
+    Reads with adapters:                   110,982 (98.3%)
+    Reads written (passing filters):       110,982 (98.3%)
+
 ## 5. Discard low quality sequences.
 
+We can now filter the FASTQ file with max expected error (<1):
+   
+    bin/vsearch --fastq_filter merge.pear.its1.cut_fr.fastq --fastq_maxee 1 --fastaout merge.pear.its1.maxee1.fasta --fasta_width 0
+
+Since the pair-end merge correct many sequencing errors, we only discard 0.89% sequences:
+
+    110005 sequences kept (of which 0 truncated), 977 sequences discarded (0.89% discarded)
+
 ## 6. Dereplication and OTU clustering.
+    
+    bin/FAST/fast.py -dereplicate -i merge.pear.its1.maxee1.fasta -o raw.qc.derep -t 4
+
+Remove singletons:
+
+    bin/FAST/fast.py -filter_otu_map -i raw.qc.derep.txt -o raw.qc.derep.size2.txt -min_size 2
+    bin/FAST/fast.py -pick_seqs -i raw.qc.derep.fasta -map raw.qc.derep.size2.txt -o raw.qc.derep.size2.fasta -sizeout
+
+Remove chimeras:
+
+    bin/vsearch --uchime_denovo raw.qc.derep.size2.fasta --nonchimeras raw.qc.derep.size2.uchime.fasta --sizeout --fasta_width 0
+
+Cluter OTUS:
+ 
+    bin/vsearch --cluster_size raw.qc.derep.size2.uchime.fasta --centroids raw.qc.vsearch.fasta --fasta_width 0 -id 0.97 --sizein --uc raw.qc.uc.txt --threads 4
 
 ## 7. Generate OTU table and representative sequences.
+
+    bin/FAST/fast.py -parse_uc_cluster -i raw.qc.uc.txt -o raw.qc.vsearch.txt
+
+    bin/FAST/fast.py -generate_fast_map -map raw.qc.derep.size2.txt -seq raw.qc.derep.size2.uchime.fasta -o fast.derep.txt -derep
+    bin/FAST/fast.py -generate_fast_map -map raw.qc.vsearch.txt -seq raw.qc.vsearch.fasta -o fast.otu.txt -otu
+    bin/FAST/fast.py -combine_fast_map -derep_map fast.derep.txt -otu_map fast.otu.txt -o fast.hybrid.txt
+
+    bin/FAST/fast.py -rename_otu_map -fast_map fast.hybrid.txt -o fast.hybrid.otu.txt
+
+    bin/FAST/fast.py -make_otu_table -fast_map fast.hybrid.otu.txt -o otu_table.txt -rep rep_seq.fasta
 
 ## 8. Assign taxonomy and filter.
 
