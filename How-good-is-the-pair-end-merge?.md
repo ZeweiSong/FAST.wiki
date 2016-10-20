@@ -101,3 +101,15 @@ Each point represent sequences with a certain length, and is colored. We can see
 Let take a look the length distribution of ITS1 region in the UNITE database. The ITS1 and ITS2 region of all sequences in UNITE were predicted using ITSx.
 
 ![](https://s5.postimg.org/41uwzzmav/Fig_3_ITS1_length_distribution.jpg)
+
+The sequencing primers UMGC used for ITS1 region are ITS1F and ITS2. Including primers, there are a 67 bp and 49 bp conservative region at the head and tail of each sequence that represent SSU and 5.8 region. These 67 bp head and 49 bp has been confirmed by ITSx in the same way we cut the UNITE sequences.
+
+So for a HiSeq 250 bp run, if we assume a minimum overlap of 20 bp, after cutting the conservtive head and tail, we end up with a maximum length of 364 bp (250 + 250 -20 -67 -49 = 364). There are 52,961 sequences in UNITE that has ITS1 identified, and 52,268 (98.6%) has a length less than 364 bp. In another word, we are going to miss 693 species in the UNITE database. It would be interesting to see who they are.
+
+I've also noticed that some species have multiple records in UNITE and have different length of ITS1, for example, there are three Cantharellus cibarius with differnt ITS1 length:
+
+                                                       ITS1_Len	     ITS2_Len	5.8S_Len
+
+    Cantharellus_cibarius|DQ200926|SH181064.07FU       799	      323	 200
+    Cantharellus_cibarius|KF636761|SH004564.07FU       554	      141	 200
+    Cantharellus_cibarius|AB453024|SH024008.07FU       324	      170	 199
