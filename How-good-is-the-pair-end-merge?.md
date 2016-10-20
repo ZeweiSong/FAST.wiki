@@ -121,3 +121,35 @@ I've also noticed that some species have multiple records in UNITE and have diff
 Are these species with different ITS1, or sequencing error? 98 or 99% seems high, but this is an open question left to the user whether or not to use pair-end merge.
 
 ## 5. How about ITS2 region?
+
+Let's take a look at a ITS2 dataset using the exact samples. Same as processing ITS1 data, we will lable, merge all files, and will remove the same sequencing primers from all reads.
+
+Pair-end merge using PEAR (default setting):
+
+    pear -f read1.cut.fastq -r read2.cut.fastq -o merge.pear
+
+We got 98.5% sequences merged, this is better than that of ITS1 dataset:
+
+Assembled reads ...................: 118,198 / 120,000 (98.498%)
+Discarded reads ...................: 0 / 120,000 (0.000%)
+Not assembled reads ...............: 1,802 / 120,000 (1.502%)
+
+Let's compare quality of original reads with the not assembled reads:
+
+Read1 after removing R2 sequencing primer, looks good:
+
+![](https://s5.postimg.org/qgclg7p2f/Read1_cut_base.jpg)
+
+Read1 not assembled reads, there is a drop on quality:
+
+![](https://s5.postimg.org/xkuep8wbr/Read1_notassembled.jpg)
+
+Read2 after removing R1 sequencing primer, still a normal quality profile:
+
+![](https://s5.postimg.org/x9cychfvr/Read2_cut_base.jpg)
+
+Read2 not assembled reads, the quality of these reads are really bad!
+
+![](https://s5.postimg.org/utb4ymxt3/Read2_notassembled.jpg)
+
+Based on these quality profile, it is highly possible that the majority of these 1.5% sequences are bad in their quality, especially in Read2. With too many error, it is not possible to find a merge. There is still chance that true ITS2 segments are present in these sequences, but should be in a much lower amount. These sequences are high possible to be discarded if we only use Read1 data and perform a quality trimming.
