@@ -110,6 +110,6 @@ I've also noticed that some species have multiple records in UNITE and have diff
 
                                                        ITS1_Len	     ITS2_Len	5.8S_Len
 
-    Cantharellus_cibarius|DQ200926|SH181064.07FU       799	      323	 200
-    Cantharellus_cibarius|KF636761|SH004564.07FU       554	      141	 200
-    Cantharellus_cibarius|AB453024|SH024008.07FU       324	      170	 199
+    Cantharellus_cibarius|DQ200926|SH181064.07FU       799	          323	     200
+    Cantharellus_cibarius|KF636761|SH004564.07FU       554	          141	     200
+    Cantharellus_cibarius|AB453024|SH024008.07FU       324	          170	     199
