@@ -1,0 +1,1 @@
+Here is a typical processing pipeline for the fungal ITS1 region.
