@@ -65,5 +65,3 @@ Here is the report from PEAR:
     Discarded reads file...............: merge.pear.fastq.discarded.fastq
 
 94.8% of sequences have been merged and can be used for downstream quality control and OTU clustering.
-Unassembled forward reads file.....: merge.pear.fastq.unassembled.forward.fastq
-Unassembled reverse reads file.....: merge.pear.fastq.unassembled.reverse.fastq
