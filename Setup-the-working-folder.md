@@ -136,6 +136,7 @@ Here is what you should get under your working folder:
             ...
         cutadapt
         vsearch
+        pear
     database/
         unite.nhr
         unite.nin
