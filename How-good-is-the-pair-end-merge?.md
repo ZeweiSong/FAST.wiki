@@ -35,6 +35,8 @@ Take a look at its report:
 
 PEAR assembled 94.8% of sequences. PEAR cannot find a good alignment for the other 5.2% sequences.
 
+***
+
 How about USEARCH?
 
     usearch9 -fastq_mergepairs read1.cut.fastq -reverse read2.cut.fastq -fastqout merge.usearch.fastq -tabbedout tab.usearch.txt
