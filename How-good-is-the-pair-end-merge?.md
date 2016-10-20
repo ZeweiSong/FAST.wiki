@@ -23,13 +23,15 @@ Let’s take a look at the cutadapt’s report:
 About half of Read1 and Read2 sequences contain part of the sequencing primers (or adapter). This means that the length of our targeted amplicon (ITS1 here) is shorter than the read length (300 bp in this example), and the sequencing primer has reached at the other end and start reading the other sequencing primer.
 
 ## 3. Pair-end merge
-Pair-end merge using PEAR (default setting)
-pear -f read1.cut.fastq -r read2.cut.fastq -o merge.pear
+Pair-end merge using PEAR (default setting):
+
+    pear -f read1.cut.fastq -r read2.cut.fastq -o merge.pear
 
 Take a look at its report:
-    Assembled reads ...................: 113,767 / 120,000 (94.806%)
-    Discarded reads ...................: 0 / 120,000 (0.000%)
-Not assembled reads ...............: 6,233 / 120,000 (5.194%)
+
+        Assembled reads ...................: 113,767 / 120,000 (94.806%)
+        Discarded reads ...................: 0 / 120,000 (0.000%)
+    Not assembled reads ...............: 6,233 / 120,000 (5.194%)
 
 PEAR assembled 94.8% of sequences. PEAR cannot find a good alignment for the other 5.2% sequences.
 
