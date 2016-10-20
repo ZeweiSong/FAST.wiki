@@ -67,6 +67,7 @@ We can first get a consensus of the frequency of nucleotide from head and tail:
 Open these two files in EXCEL and checking the nucleotide frequency. Usually the frequency is higher than 90% at the beginning and dropped after it reach the ITS region. After examining several different data set, the sequence we used to trim are:
 
 Head sequence (SSU): `CTTGGTCATTTAGAGGAAGTAAAAGTCGTAACAAGGTTTCCGTAGGTGAACCTGCGGAAGGATCATT`
+
 Tail sequence (5.8S in reverse complement): `AACTTTCAACAACGGATCTCTTGGYTCTSGCATCGATGAAGAACGCAGC`
 
 We first trim off the head using 5' anchor in cutadapt, only sequences with the SSU head were kept:
