@@ -90,4 +90,4 @@ Another question is that are PEAR and USEARCH generate same assembled sequences?
 Here is what PEAR compare to default USEARCH setting:
 
 ![](https://s10.postimg.org/8qeuwejcp/Fig_1_Usearch_default.jpg)
-***
+
