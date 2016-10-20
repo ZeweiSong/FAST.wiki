@@ -10,6 +10,8 @@ You can download my example ITS1 dataset for testing. This data set contains six
 
 The Read1 and Read2 files are in the two folders.
 
+Follow [this page](https://github.com/ZeweiSong/FAST/wiki/Setup-the-working-folder) to set up the FAST package, cutadapt, Vsearch.
+
 ## 1. Label and merge all sequencing files.
 
 ## 2. Trim off sequencing primers.
