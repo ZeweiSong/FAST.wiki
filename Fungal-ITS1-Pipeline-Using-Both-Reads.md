@@ -80,9 +80,11 @@ We first trim off the head using 5' anchor in cutadapt, only sequences with the 
     Reads written (passing filters):       113,767 (100.0%)
 
 We then trim off the tail from the previous file, and also only kept sequences with the 5.8S tail (set as 3' anchor):
+
     cutadapt -a AACTTTCAACAACGGATCTCTTGGYTCTSGCATCGATGAAGAACGCAGC$ -o merge.pear.its1.cut_fr.fastq merge.pear.its1.cut_f.fastq --discard-untrimmed
 
 We still kept a decent amount of sequences:
+
     Total reads processed:                 112,920
     Reads with adapters:                   110,982 (98.3%)
     Reads written (passing filters):       110,982 (98.3%)
