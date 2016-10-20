@@ -17,7 +17,7 @@ Download the latest release of FAST package and move it to a bin folder. Make su
     cd data_set
     mkdir bin
     wget https://github.com/ZeweiSong/FAST/archive/FAST_v1.0.tar.gz
-    tar -xzf FAST_v1.0.tar.gz
+    tar xf FAST_v1.0.tar.gz
     mv FAST-FAST_v1.0 bin/FAST
 
 You can now summon the main FAST script "fast.py" using Python:
@@ -43,18 +43,42 @@ You can also copy the executive to your working folder:
     cp ~/.local/bin/cutadapt ~/data_set/bin/
     bin/cutadapt --help
 
+Adding ~/.local/bin/ to your PATH is also a good idea.
+
 ## 3. VSEARCH
 
-Download VSEARCH using wget. You may want to visit its release page and replace the link with the last release (https://github.com/torognes/vsearch/releases).
+Download VSEARCH using wget. You may want to visit its [release page](https://github.com/torognes/vsearch/releases) and replace the link with the last release ([https://github.com/torognes/vsearch/releases](https://github.com/torognes/vsearch/releases)).
 
-    wget https://github.com/torognes/vsearch/releases/download/v1.10.2/vsearch-1.10.2-linux-x86_64.tar.gz
-    tar -xzf vsearch-1.11.1-linux-x86_64.tar.gz
-    mv vsearch-1.11.1-linux-x86_64/bin/vsearch bin/
-    rm -r vsearch-1.11.1-linux-x86_64/
+    wget https://github.com/torognes/vsearch/releases/download/v2.3.0/vsearch-2.3.0-linux-x86_64.tar.gz
+    tar xf vsearch-2.3.0-linux-x86_64.tar.gz
+    mv vsearch-2.3.0-linux-x86_64/bin/vsearch bin/
+    rm -r vsearch-2.3.0-linux-x86_64/
 
 If you are using a Mac, remember to download the Mac OS version of VSEARCH.
 
-## 4. BLAST
+## 4. PEAR
+
+Download PEAR using wget. An easier way is to visit their [website](http://sco.h-its.org/exelixis/web/software/pear/) and download the latest version.
+
+    wget http://sco.h-its.org/exelixis/web/software/pear/files/pear-0.9.10-bin-64.tar.gz
+    tar xf pear-0.9.10-bin-64.tar.gz
+    mv pear-0.9.10-bin-64/pear-0.9.10-bin-64 bin/pear
+    rm -r pear-0.9.10-bin-64
+
+## 5. UNITE database
+
+Download the latest release of UNITE database. You may want to check their resource page and get the link to the latest update (https://unite.ut.ee/repository.php). You can also download and unzip it in a GUI.
+
+    mkdir database
+    wget https://unite.ut.ee/sh_files/sh_general_release_22.08.2016.zip
+    sudo apt-get install zip
+    unzip sh_general_release_22.08.2016.zip
+    mv sh_general_release_22.08.2016.fasta database/
+    rm -r developer
+
+## 7. BLAST
+
+BLAST is not not used in my latest pipeline.
 
 Install BLAST using this command, or following its install instruction (http://www.ncbi.nlm.nih.gov/books/NBK52640/):
 
@@ -63,24 +87,9 @@ Install BLAST using this command, or following its install instruction (http://w
 
 BLAST should add itself to your environment path, so you don't need to copy it to your working folder.
 
-## 5. UNITE database
-
-Download the latest release of UNITE database. You may want to check their resource page and get the link to the latest update (https://unite.ut.ee/repository.php).
-
-    mkdir database
-    wget https://unite.ut.ee/sh_files/sh_general_release_s_31.01.2016.zip
-    sudo apt-get install zip
-    unzip sh_general_release_s_31.01.2016.zip
-    mv sh_general_release_s_31.01.2016.fasta database/
-    rm -r developer
-
-Now we can use the FASTA file to build a BLAST database for taxonomic assignment. But before that, I prefer to filter the UNITE records to get rid of any "unidentified" fungus.
-
-    bin/FAST/fast.py -filter_database -i database/sh_general_release_s_31.01.2016.fasta -o database/unite_filter.fasta
-
 Then we can build the BLAST database
 
-    makeblastdb -in database/unite_filter.fasta -dbtype nucl -out database/unite_filter
+    makeblastdb -in database/sh_general_release_s_31.01.2016.fasta -dbtype nucl -out database/unite
 
 You may see some error message like:
 
@@ -91,21 +100,25 @@ This is due to non-English characters in the records. Those records are still in
 
 You should get three new files under the database folder, they consist the BLAST search database:
 
-    unite_filter.nhr
-    unite_filter.nin
-    unite_filter.nsq
+    unite.nhr
+    unite.nin
+    unite.nsq
 
 ## 6. The example data set
-I have complied a small data set for quick testing of the FAST pipeline. This data set contains 25 FASTQ files, each is a random sampling of 10,000 sequences from a soil fungal data set. You can download the latest data set here (https://github.com/ZeweiSong/FAST_example/releases), or using this command:
+I have complied several small data sets for quick testing of the FAST pipeline. You can download the latest data set here (https://github.com/ZeweiSong/FAST_example/releases), or using this command:
 
-    wget https://github.com/ZeweiSong/FAST_example/archive/FAST_Fungi_ITS1_Read1_v1.0.tar.gz
-    tar xf FAST_Fungi_ITS1_Read1_v1.0.tar.gz
-    mv FAST_example-0.1/read1/ ./read1
-    rm -r FAST_example-0.1/
+    wget https://github.com/ZeweiSong/FAST_example/archive/v1.0.tar.gz
+    tar xf v1.0.tar.gz
 
-If you want to use your own data, just put all the R1 FASTQ file in the folder `read1`. It is also possible to do pair-end merge. I will open a new page about this later.
+In the folder FAST_example-1.0 there are several mini data set.
 
-## 7. Clean up
+_**ITS1**_ is an ITS1 data set containing six soil samples. It was used in [this pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS1-Pipeline-Using-Both-Reads).
+
+`**ITS2**` is a similar ITS2 data set containing the exact sample soil samples.
+
+If you want to use your own data, just put all the R1 FASTQ files in the folder "read1", and all the R2 FASTQ files in "read2". Follow [the ITS1 pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS1-Pipeline-Using-Both-Reads) for process pair-end merged sequences.
+
+## 8. Clean up
 
 You can remove all compressed file now:
 
@@ -124,9 +137,9 @@ Here is what you should get under your working folder:
         cutadapt
         vsearch
     database/
-        unite_filter.nhr
-        unite_filter.nin
-        unite_filter.nsq
+        unite.nhr
+        unite.nin
+        unite.nsq
     read1/
         13-2_S4_L001_R1_001.fastq
         44-3_S8_L001_R1_001.fastq
