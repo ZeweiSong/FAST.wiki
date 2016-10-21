@@ -1,4 +1,4 @@
-Using the example ITS1 dataset, let’s do pair-end merge using PEAR and USEARCH (version 9).
+Using the [example ITS1 dataset](https://github.com/ZeweiSong/FAST/wiki/Setup-the-working-folder#6-the-example-data-set), let’s do pair-end merge using PEAR and USEARCH (version 9).
 
 ## 1. Label and merge files
 
