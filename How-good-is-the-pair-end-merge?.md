@@ -107,7 +107,7 @@ Let take a look the length distribution of ITS1 region in the UNITE database. Th
 
 The sequencing primers UMGC used for ITS1 region are ITS1F and ITS2. Including primers, there are a 67 bp and 49 bp conservative region at the head and tail of each sequence that represent SSU and 5.8 region. These 67 bp head and 49 bp has been confirmed by ITSx in the same way we cut the UNITE sequences.
 
-For a HiSeq 250 bp run, if we assume a minimum overlap of 20 bp, after cutting the conservative head and tail, we end up with a maximum length of 364 bp (250 + 250 -20 -67 -49 = 364). There are 52,961 sequences in UNITE that has ITS1 identified, and 52,268 (98.6%) has a length less than 364 bp. In another word, we are going to miss 693 records in the UNITE database. It would be interesting to see who they are.
+For a HiSeq 250 bp run, if we assume a minimum overlap of 20 bp, after cutting the conservative head and tail, we end up with a maximum length of 364 bp (250 + 250 - 20 - 67 - 49 = 364). There are 52,961 sequences in UNITE that has ITS1 identified, and 52,268 (98.6%) has a length less than 364 bp. In another word, we are going to miss 693 records in the UNITE database. It would be interesting to see who they are.
 
 If MiSeq 300 bp was used, we will be identified 52,624 (99.4%) species in UNITE.
 
