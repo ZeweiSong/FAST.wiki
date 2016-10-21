@@ -2,16 +2,17 @@ Using the [example ITS1 dataset](https://github.com/ZeweiSong/FAST/wiki/Setup-th
 
 ## 1. Label and merge files
 
-    fast.py -generate_mapping -i read1 -o read1_map.txt
-    fast.py -generate_mapping -i read2 -o read2_map.txt
+    bin/FAST/fast.py -generate_mapping -i read1 -o read1_map.txt
+    bin/FAST/fast.py -generate_mapping -i read2 -o read2_map.txt
 
-    fast.py -add_labels -m read1_map.txt -i read1 -o read1_labeled -t 4
-    fast.py -add_labels -m read2_map.txt -i read2 -o read2_labeled -t 4
+    bin/FAST/fast.py -add_labels -m read1_map.txt -i read1 -o read1_labeled -t 4
+    bin/FAST/fast.py -add_labels -m read2_map.txt -i read2 -o read2_labeled -t 4
 
-    fast.py -merge_seqs -i read1_labeled -o read1.fastq
-    fast.py -merge_seqs -i read2_labeled -o read2.fastq
+    bin/FAST/fast.py -merge_seqs -i read1_labeled -o read1.fastq
+    bin/FAST/fast.py -merge_seqs -i read2_labeled -o read2.fastq
 
 ## 2. Remove sequencing primers
+    
     cutadapt -a CTGTCTCTTATACACATCTCCGAGCCCACGAGAC -A CTGTCTCTTATACACATCTGACGCTGCCGACGA -o read1.cut.fastq -p read2.cut.fastq read1.fastq read2.fastq
 
 Let’s take a look at the cutadapt’s report:
