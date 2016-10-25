@@ -16,9 +16,9 @@ Download the latest release of FAST package and move it to a bin folder. Make su
     mkdir data_set
     cd data_set
     mkdir bin
-    wget https://github.com/ZeweiSong/FAST/archive/FAST_v1.10.tar.gz
-    tar xf FAST_v1.10.tar.gz
-    mv FAST-FAST_v1.10 bin/FAST
+    wget https://github.com/ZeweiSong/FAST/archive/FAST_v1.101.tar.gz
+    tar xf FAST_v1.101.tar.gz
+    mv FAST-FAST_v1.101 bin/FAST
 
 You can now summon the main FAST script "fast.py" using Python:
 
