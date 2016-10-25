@@ -50,7 +50,7 @@ Adding ~/.local/bin/ to your PATH is also a good idea.
 Download VSEARCH using wget. You may want to visit its [release page](https://github.com/torognes/vsearch/releases) and replace the link with the last release ([https://github.com/torognes/vsearch/releases](https://github.com/torognes/vsearch/releases)).
 
     wget https://github.com/torognes/vsearch/releases/download/v2.3.0/vsearch-2.3.0-linux-x86_64.tar.gz
-    tar xf vsearch-2.3.0-linux-x86_64.tar.gz
+    tar -xvf vsearch-2.3.0-linux-x86_64.tar.gz
     mv vsearch-2.3.0-linux-x86_64/bin/vsearch bin/
     rm -r vsearch-2.3.0-linux-x86_64/
 
@@ -61,7 +61,7 @@ If you are using a Mac, remember to download the Mac OS version of VSEARCH.
 Download PEAR using wget. An easier way is to visit their [website](http://sco.h-its.org/exelixis/web/software/pear/) and download the latest version.
 
     wget http://sco.h-its.org/exelixis/web/software/pear/files/pear-0.9.10-bin-64.tar.gz
-    tar xf pear-0.9.10-bin-64.tar.gz
+    tar -xvf pear-0.9.10-bin-64.tar.gz
     mv pear-0.9.10-bin-64/pear-0.9.10-bin-64 bin/pear
     rm -r pear-0.9.10-bin-64
 
