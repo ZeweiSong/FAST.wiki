@@ -73,7 +73,7 @@ Download the latest release of UNITE database. You may want to check their resou
     wget https://unite.ut.ee/sh_files/sh_general_release_22.08.2016.zip
     sudo apt-get install zip
     unzip sh_general_release_22.08.2016.zip
-    mv sh_general_release_22.08.2016.fasta database/
+    mv sh_general_release_dynamic_22.08.2016.fasta database/
     rm -r developer
 
 ## 6. The example data set
