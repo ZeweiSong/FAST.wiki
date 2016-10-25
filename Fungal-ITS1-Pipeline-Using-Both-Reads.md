@@ -83,7 +83,7 @@ Tail sequence (5.8S in reverse complement with degenerated bases): `AACTTTCAACAA
 
 We first trim off the head using 5' anchor in cutadapt, only sequences with the SSU head were kept:
 
-    cutadapt -g ^CTTGGTCATTTAGAGGAAGTAAAAGTCGTAACAAGGTTTCCGTAGGTGAACCTGCGGAAGGATCATT -o merge.pear.its1.cut_f.fastq merge.pear.its1.fastq --discard-untrimmed
+    bin/cutadapt -g ^CTTGGTCATTTAGAGGAAGTAAAAGTCGTAACAAGGTTTCCGTAGGTGAACCTGCGGAAGGATCATT -o merge.pear.its1.cut_f.fastq merge.pear.its1.assembled.fastq --discard-untrimmed
 
 ### Check point 4:
 
