@@ -236,3 +236,34 @@ If you sum up all samples, we got 91,058 sequences in the unrarefied OTU table, 
 Usually people will then rarefy the OTU table down to a certain depth (usually the lowest depth). In this pipeline, the rarefaction can be iterated multiple times for each sample (1,000), and the sample with medium OTU richness will be picked to include in the final OTU table. Rarefy the OTU table to certain depth with 1,000 iterations:
 
     bin/FAST/fast.py -rarefy_otu_table -otu otu_table.taxa.txt -o otu.table.taxa.rare.txt -d 14000 -iter 1000 -t 4
+
+The file `otu.table.taxa.rare.txt` is the final product of our data set.
+
+## 10. The structure of OTU
+But there is one more thing you can do with FAST!
+
+Since each OTU is actually an aggregation of many dereplicated sequences, we can take a look at the structure of each individual OTU. If we assume a good sequencing quality, any different in these dereplicated sequences is nucleotide polymorphism. Let's take a look at an example:
+
+    bin/FAST/fast.py -otu_deconstruct -map fast.hybrid.otu.txt -o otu_deconstruct
+
+Open the file OTU_2 and we can see that sample A1 and A2 are dominated by "derep_7" while smaple C1 and C2 are dominated by derep_4. If we align these two sequences, we can see there are three SNP between them:
+
+    CLUSTAL O(1.2.3) multiple sequence alignment
+
+    derep_4      CATAATCAAAGTGTTTTTATGGCACTTTTAAAAAAATCCATATCCACCTTGTGTGCAATG
+    derep_7      CATAATCAAAGTGTTTTTATGGCACTTTTAAAAAAATCCATATCCACCTTGTGTGCAATG
+                 ************************************************************
+
+    derep_4      TCATCTCACTGGAGGCCAGCTGGCTGTCAAAAGCCCGTTTGGTCACCTTTGGGATTTATA
+    derep_7      TCATCTCACTGGAGGCCAGC-GGCTGTAAAAAGCCCGTTTGGTCGCCTTTGGGATTTATA
+                 ******************** ******.****************.***************
+
+    derep_4      TCTACTCAGAACTTTAGTGATTTTGTCTGAAAAATATTATGAATAACTTAATTCAAAATA
+    derep_7      TCTACTCAGAACTTTAGTGATTTTGTCTGAAAAATATTATGAATAACTTAATTCAAAATA
+                 ************************************************************
+
+    derep_4      C
+    derep_7      C
+                 *
+
+Are these real polymorphism or just artifact error? And if they are real, how can we use this information? I don't have a good answer for this and would like to hear what you think!
