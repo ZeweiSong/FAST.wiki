@@ -246,7 +246,11 @@ Since each OTU is actually an aggregation of many dereplicated sequences, we can
 
     bin/FAST/fast.py -otu_deconstruct -map fast.hybrid.otu.txt -o otu_deconstruct
 
-Open the file OTU_2 and we can see that sample A1 and A2 are dominated by "derep_7" while smaple C1 and C2 are dominated by derep_4. If we align these two sequences, we can see there are three SNP between them:
+Open the file OTU_2 and we can see that sample A1 and A2 are dominated by "derep_7" while smaple C1 and C2 are dominated by derep_4:
+
+![](https://s5.postimg.org/ftgy5al5z/OTU_2_deconstruct.jpg)
+
+If we align these two sequences, we can see there are three SNP between them:
 
     CLUSTAL O(1.2.3) multiple sequence alignment
 
