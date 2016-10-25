@@ -28,3 +28,17 @@ How about the tail of ITS1:
 There is also a highly conservative region from the last 49 base pairs (with several SNPs). ITSx again predicted the same result.
 
 Based on this, I think it is better to trim off the 67 bp SSU head, and the 49 bp 5.8S tail from all ITS1 sequences (if we use pair-end merge). And this is what I use in the [example ITS1 pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS1-Pipeline-Using-Both-Reads).
+
+How about ITS2 region? We are expecting a 5.8S head and a LSU tail from every sequence. But the story is more complex.
+
+Here is the frequency of the fist 150 base pairs of our ITS2 data:
+
+![](https://s5.postimg.org/64bxrpi1z/Fig_3_ITS2_head_freq.jpg)
+
+ITXs predicted that the first 125 bp is 5.8S region, and it is somehow variable. Fortunately, since 5.8S is in between ITS1 and ITS2, it is included in UNITE. So in our [ITS2 pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS2-Pipeline-Using-Both-Reads), we just trim off the 5.8SR primer.
+
+How about the LSU tail:
+
+![](https://s5.postimg.org/x3fsmv4iv/Fig_4_ITS2_tail_freq.jpg)
+
+ITXs predicted that the last 60 bp is LSU, but after 20 bp (the ITS4 primer sequence), it is also very variable. We would like to keep it since this region will contribute to the distinguish of different species. But the drawback is that our lat 60 bp will never align to UNITE, or if it aligned, it is a false alignment since UNITE already trimmed their sequences using ITSx. So my solution in the [ITS2 pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS2-Pipeline-Using-Both-Reads) is to chop of the last 60 bp from all sequences. This is not a perfect solution, and it would be really interesting if we can make use of the 5.8S and LSU information.
