@@ -85,6 +85,8 @@ It is now getting similar result as PEAR, 89.7% sequences were assembled.
           3.73  Mean rev expected errors
           0.10  Mean merged expected errors
 
+I have also tested VSEARCH. It performed similar to USEARCH.
+
 ***
 
 Another question is that are PEAR and USEARCH generate same assembled sequences? It is a daunting task to compare every single sequences (but is also interesting!), so let's just compare the number of sequences assembled divided by sequence length.
