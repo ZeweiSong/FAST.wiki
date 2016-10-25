@@ -14,6 +14,8 @@ The Read1 and Read2 files are in the two folders.
 
 Follow [this page](https://github.com/ZeweiSong/FAST/wiki/Setup-the-working-folder) to set up the FAST package, cutadapt, Vsearch, and PEAR in your working folder.
 
+You can take a look at the shell script `its1_pipeline.sh` for all the commands needed. You can also run the script, but I highly recommend to run each command separately for the first time.
+
 ## 1. Label and merge all sequencing files.
 
 Generate sample mapping files for both reads:
