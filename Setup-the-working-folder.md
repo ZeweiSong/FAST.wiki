@@ -138,13 +138,10 @@ Here is what you should get under your working folder:
         vsearch
         pear
     database/
-        unite.nhr
-        unite.nin
-        unite.nsq
-    read1/
-        13-2_S4_L001_R1_001.fastq
-        44-3_S8_L001_R1_001.fastq
-        ...
+        sh_general_release_dynamic_22.08.2016.fasta
     ITS1/
+        read1/
+        read2/
+    ITS2/
         read1/
         read2/
