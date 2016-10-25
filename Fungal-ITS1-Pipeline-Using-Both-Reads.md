@@ -2,6 +2,8 @@ Here is a typical processing pipeline for the fungal ITS1 region. I have used an
 
 I have highlighted several _**check points**_ in this pipeline. These check points are where I would stop and check the output of the current command. Because the quality of sequencing data is somehow variable, you may need to check the parameter to suit your own data.
 
+[Here](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS2-Pipeline-Using-Both-Reads) is a similar pipeline for ITS2 region.
+
 ## 0. The example dataset
 
 You can download my example dataset for testing. This data set contains six soil samples from Cedar Creek, MN, USA, each contains 20,000 sequences randomly picked from the raw file. These samples were sequenced for both ITS1 and ITS2 region using MiSeq 300 bp PE runs.
@@ -250,7 +252,7 @@ Open the file OTU_2 and we can see that sample A1 and A2 are dominated by "derep
 
 ![](https://s5.postimg.org/ftgy5al5z/OTU_2_deconstruct.jpg)
 
-If we align these two sequences, we can see there are three SNP between them:
+If we align these two sequences, we can see there are three SNP among them:
 
     CLUSTAL O(1.2.3) multiple sequence alignment
 
