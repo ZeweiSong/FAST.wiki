@@ -2,7 +2,7 @@ Here is a typical processing pipeline for the fungal ITS2 region. I have used an
 
 I have highlighted several _**check points**_ in this pipeline. These check points are where I would stop and check the output of the current command. Because the quality of sequencing data is somehow variable, you may need to check the parameter to suit your own data.
 
-The only difference of this pipeline from the [ITS1 pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS1-Pipeline-Using-Both-Reads) is that we are now trimming off the 5.8S head and LSU tail, instead of SSU head and 5.8S tail from all sequences. The LSU tail is somehow variable among sequences. So instead of using cutadapt, we just slice the last 60 bp off each sequences. It would be an interest topic on how to use the LSU tail, but that will be another story.
+The only difference of this pipeline from the [ITS1 pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS1-Pipeline-Using-Both-Reads) is that we are now trimming off the 5.8S head and LSU tail, instead of SSU head and 5.8S tail from all sequences. The LSU tail is somehow variable among sequences. So instead of using cutadapt, we just slice the last 60 bp off each sequences. It would be an interest topic on how to use the LSU tail, but that will be another story. Read [this page](https://github.com/ZeweiSong/FAST/wiki/The-strucuture-of-sequenced-amplicon) for more information about the structure of the amplicons.
 
 ## 0. The example dataset
 
@@ -85,7 +85,7 @@ This leaves us several choices:
 2) We trim off 125 bp from the head, and 60 bp from the tail. But we will lost the variable region in 5.8S.
 3) We trim off the 5.8SR primer, and the 60 bp tail from all sequences.
 
-In this pipeline, I will use the third choice, but it is not the only way to do it.
+In this pipeline, I will use the third choice, but it is not the only way to do it. You can read [this page](https://github.com/ZeweiSong/FAST/wiki/The-strucuture-of-sequenced-amplicon) for more details about the 5.8S head and LSU tail in ITS2.
 
 We first trim off the head using 5' anchor in cutadapt, using the 5.8SR primer:
 
