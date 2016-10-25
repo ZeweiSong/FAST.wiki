@@ -1,5 +1,0 @@
-After getting my first high throughput sequencing data, the first question in my mind is: "what did I just sequence?"
-
-The short answer is "ITS region". Similar to 16S, ITS is the most commonly used marker gene for fungi. But, it is actually not a gene, but instead a spacer between genes. That gives its name "internal transcribed spacer". It is transcribed as mRNA, but is not translated into protein. After comparing with several other gene as candidate barcodes, ITS was chosen to have the best resolution on species. This is to say that SSU or LSU is better at resolve the evolutionary relationship (phylogeny) of two classes, but they perform poorly in tell other the exact fungal species. On the other hand, ITS is better serve as a "barcode" for species, but is not that good in refereeing phylogeny. 
-
-And here is the long answer. Depend on the primer set we use, the sequencing data will contain part of different conservative region that neighboring ITS region.

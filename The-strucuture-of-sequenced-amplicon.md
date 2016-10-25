@@ -1,0 +1,5 @@
+After getting my first high throughput sequencing data, the first question in my mind is: "what did I just sequence?"
+
+The short answer is "ITS region". Similar to 16S, ITS is the most commonly used marker gene for fungi. But, it is actually not a gene, but instead a spacer between genes. That gives its name "internal transcribed spacer". It is transcribed as mRNA, but is not translated into protein. After comparing with several other gene as candidate barcodes, ITS was chosen to have the best resolution on species. This is to say that SSU or LSU is better at resolve the evolutionary relationship (phylogeny) of two classes, but they perform poorly in binning down to the exact fungal species. On the other hand, ITS is better serve as a "barcode" for species, but is not that good in refereeing phylogeny. 
+
+The primers we used to amplify ITS region, either ITS1 or ITS2, are picked from their adjacent region. For ITS1, we usually use ITS1F (in SSU) and ITS2 (in 5.8S). For ITS2, we usually use 5.8SR (in 5.8S) and ITS4 (in LSU).
