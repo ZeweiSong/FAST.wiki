@@ -115,33 +115,91 @@ HiSeq data with shorter read length (250 bp versus 300 bp in MiSeq) will contain
     110005 sequences kept (of which 0 truncated), 977 sequences discarded (0.89% discarded)
 
 ## 6. Dereplication and OTU clustering.
-    
+
+Let's dereplicate the sequences so only unique sequence were kept:
+
     bin/FAST/fast.py -dereplicate -i merge.pear.its1.maxee1.fasta -o raw.qc.derep -t 4
 
-Remove singletons:
+Two files will be generated:
+
+* `raw.qc.derep.txt` is an OTU map in which each line contains the name of samples that have identical sequences. This map is in the same style as used by QIIME. Remember the dereplication is equivalent to a de novo OTU clustering at the simialrity of 100%.
+* `raw.qc.derep.fasta` is the dereplicated FASTA file, in which all sequences are unique.
+
+These two files together contains the exactly same information as the cleaned raw data `raw.qc.L200.fasta`. But sometimes it is hard to keep track of both. That is why at the end of this pipeline, I merged the OTU map and FASTA file into a single FAST map. But at this point, we will still use two file separately.
+
+From 110,005 sequences, we found out that there are only 127,38 unique ones. For example, the largest dereplicated unit contains 6,133 identical sequences:
+
+    Sequences dereplicated, clasped from 110005 into 12738 sequences.
+    Dereplicated OTU size: Max=6133, Min=1, Average=8.
+
+Usually we will remove singletons, since they are likely to be artifact:
 
     bin/FAST/fast.py -filter_otu_map -i raw.qc.derep.txt -o raw.qc.derep.size2.txt -min_size 2
+
+### Check point 6:
+Out of 12,738 dereplicated unit, only 2,404 contains at least two sequences. The others are singletons. The total sequences we can use for OTU clustering is 99,671.
+
+    Original OTU map:
+             OTU=12738 (Total Sequences=110005, Max=6133, Min=1, Ave=8)
+    Filtered OTU map:
+             OTU=2404 (Total Sequences=99671, Max=6133, Min=2, Ave=41)
+
+Now we can use the new dereplicated map to pick a new sequence file, and add a size label for VSEARCH:
+
     bin/FAST/fast.py -pick_seqs -i raw.qc.derep.fasta -map raw.qc.derep.size2.txt -o raw.qc.derep.size2.fasta -sizeout
 
-Remove chimeras:
+One last step before clustering OTU, let's check for chimeras. I prefer reference chimera checking since it can be done using multiple CPUs. For small dataset, de novo chimera checking is also possible, but as far as I tested, at this point, we don't have many chimera left due to the previous quality controls:
 
-    bin/vsearch --uchime_denovo raw.qc.derep.size2.fasta --nonchimeras raw.qc.derep.size2.uchime.fasta --sizeout --fasta_width 0
+    bin/vsearch --uchime_ref raw.qc.derep.size2.fasta --nonchimeras raw.qc.derep.size2.uchime.fasta --db database/sh_general_release_dynamic_s_22.08.2016.fasta --sizeout --fasta_width 0 --thread 4
 
-Cluter OTUS:
+Here the `-sizeout` option will add a size annotation to each sequence (`;size=XXX`). This is require by VSEARCH for chimera checking and OTU clustering.
+
+We can now cluster OTUS, `-id` sets the similarity to 97%:
  
     bin/vsearch --cluster_size raw.qc.derep.size2.uchime.fasta --centroids raw.qc.vsearch.fasta --fasta_width 0 -id 0.97 --sizein --uc raw.qc.uc.txt --threads 4
 
 ## 7. Generate OTU table and representative sequences.
+VSEARCH does not output OTU map, so we will use its UC style output to generate one:
 
     bin/FAST/fast.py -parse_uc_cluster -i raw.qc.uc.txt -o raw.qc.vsearch.txt
 
+We now have two sets of OTU maps with their corresponding sequences:
+
+Dereplicate map:
+* `raw.qc.derep.size2.txt`  <--- This is the dereplicated map
+* `raw.qc.derep.size2.uchime.fasta`   <--- This is the dereplicated sequences
+
+OTU map:
+* `raw.qc.vsearch.txt`   <--- This is the OTU map
+* `raw.qc.vsearch.fasta`   <--- This is the OTU sequences
+
+OTU map and its sequences contains information on how those dereplicated sequences cluster together. While Dereplicate map and its sequences contains information on the abundance (count) of each OTU in every sample. Combining them together will give us the OTU table.
+
+In FAST pipeline, I used a new style to combine OTU map and sequences into a single file. It is in JSON format that can be readily read into a Python dictionary. I'll have a page explaining this later.
+
+Combine the Dereplicate map and sequences:
+
     bin/FAST/fast.py -generate_fast_map -map raw.qc.derep.size2.txt -seq raw.qc.derep.size2.uchime.fasta -o fast.derep.txt -derep
+
+Combine the OTU map and sequences:
+
     bin/FAST/fast.py -generate_fast_map -map raw.qc.vsearch.txt -seq raw.qc.vsearch.fasta -o fast.otu.txt -otu
+
+Combine to FAST derep map and OTU map into a single hybrid:
+
     bin/FAST/fast.py -combine_fast_map -derep_map fast.derep.txt -otu_map fast.otu.txt -o fast.hybrid.txt
+
+Rename the OTUs, so them will start with `OTU_`:
 
     bin/FAST/fast.py -rename_otu_map -fast_map fast.hybrid.txt -o fast.hybrid.otu.txt
 
+Generate the OTU table from the FAST hybrid map, along with the representative sequences:
+
     bin/FAST/fast.py -make_otu_table -fast_map fast.hybrid.otu.txt -o otu_table.txt -rep rep_seq.fasta
+
+Let's take a look at the sequencing depth and OTU count for each sample:
+
+    bin/FAST/fast.py -summary_otu_table -otu otu_table.txt -o otu_report.txt
 
 ## 8. Assign taxonomy and filter.
 
