@@ -18,3 +18,13 @@ Here are the FAST commands for getting the frequency of ITS1 data:
 We can also use [ITXs](http://microbiology.se/software/itsx/) to predict the position of the ITS region in our sequences:
 
 ![](https://s5.postimg.org/6ejgb1wo7/Fig_1_ITS1_head_freq.jpg)
+
+So our data have a highly conservative region for the first 67 base pairs, this is the SSU region. ITXs also predicted the same result.
+
+How about the tail of ITS1:
+
+![](https://s5.postimg.org/y363ikjon/Fig_2_ITS1_tail_freq.jpg)
+
+There is also a highly conservative region from the last 49 base pairs (with several SNPs). ITSx again predicted the same result.
+
+Based on this, I think it is better to trim off the 67 bp SSU head, and the 49 bp 5.8S tail from all ITS1 sequences (if we use pair-end merge). And this is what I use in the [example ITS1 pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS1-Pipeline-Using-Both-Reads).
