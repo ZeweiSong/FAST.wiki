@@ -37,8 +37,31 @@ Here is the frequency of the fist 150 base pairs of our ITS2 data:
 
 ITXs predicted that the first 125 bp is 5.8S region, and it is somehow variable. Fortunately, since 5.8S is in between ITS1 and ITS2, it is included in UNITE. So in our [ITS2 pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS2-Pipeline-Using-Both-Reads), we just trim off the 5.8SR primer.
 
-How about the LSU tail:
+Another interesting fact is that the full length of 5.8S is about 150 bp. So we almost got the full 5.8S region. 5.8S is a non-coding RNA like SSU and LSU, can we use it to refer phylogeny?
+
+How about the LSU tail?
 
 ![](https://s5.postimg.org/x3fsmv4iv/Fig_4_ITS2_tail_freq.jpg)
 
 ITXs predicted that the last 60 bp is LSU, but after 20 bp (the ITS4 primer sequence), it is also very variable. We would like to keep it since this region will contribute to the distinguish of different species. But the drawback is that our lat 60 bp will never align to UNITE, or if it aligned, it is a false alignment since UNITE already trimmed their sequences using ITSx. So my solution in the [ITS2 pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS2-Pipeline-Using-Both-Reads) is to chop of the last 60 bp from all sequences. This is not a perfect solution, and it would be really interesting if we can make use of the 5.8S and LSU information.
+
+
+***
+
+Here is length distribution these conservative region as predicted by ITSx. As you can see, their size are quite constant.
+
+Length distribution of the SSU head in the ITS1 data set:
+
+![](https://s5.postimg.org/4f2ujn2cn/Fig_5_ITS1_SSU_size_distribution.jpg)
+
+Length distribution of the 5.8S tail in the ITS1 data set:
+
+![](https://s5.postimg.org/sk3k1cmnb/Fig_6_ITS1_5_8_S_size_distribution.jpg)
+
+Length distribution of the 5.8S Head in the ITS2 data set:
+
+![](https://s5.postimg.org/gji40mf8n/Fig_7_ITS2_5_8_S_size_distribution.jpg)
+
+Length distribution of the LSU tail in the ITS2 data set:
+
+![](https://s5.postimg.org/5xy8om8x3/Fig_8_ITS2_LSU_size_distribution.jpg)
