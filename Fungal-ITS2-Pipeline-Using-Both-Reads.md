@@ -72,8 +72,8 @@ The PCR primer we used for this data set are 5.8SR and ITS4. So after these prim
 
 We can first get a consensus of the frequency of nucleotide from head and tail:
 
-    bin/FAST/fast.py -nucl_freq -i merge.pear.assembled.fastq -o merge.pear.head.txt
-    bin/FAST/fast.py -nucl_freq -i merge.pear.assembled.fastq -o merge.pear.tail.txt -tail
+    bin/FAST/fast.py -nucl_freq -i merge.pear.its2.assembled.fastq -o merge.pear.head.txt
+    bin/FAST/fast.py -nucl_freq -i merge.pear.its2.assembled.fastq -o merge.pear.tail.txt -tail
 
 ### Check point 3:
 
@@ -89,7 +89,7 @@ In this pipeline, I will use the third choice, but it is not the only way to do 
 
 We first trim off the head using 5' anchor in cutadapt, using the 5.8SR primer:
 
-    cutadapt -g ^TCGATGAAGAACGCAGCG -o merge.pear.its2.cut_f.fastq merge.pear.its2assembled.fastq --discard-untrimmed
+    cutadapt -g ^TCGATGAAGAACGCAGCG -o merge.pear.its2.cut_f.fastq merge.pear.its2.assembled.fastq --discard-untrimmed
 
 ### Check point 4:
 
