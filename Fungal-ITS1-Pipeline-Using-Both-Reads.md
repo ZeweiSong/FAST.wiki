@@ -72,8 +72,8 @@ The PCR primer we used for this data set are ITS1F and ITS2. So after these prim
 
 We can first get a consensus of the frequency of nucleotide from head and tail:
 
-    bin/FAST/fast.py -nucl_freq -i merge.pear.assembled.fastq -o merge.pear.head.txt
-    bin/FAST/fast.py -nucl_freq -i merge.pear.assembled.fastq -o merge.pear.tail.txt -tail
+    bin/FAST/fast.py -nucl_freq -i merge.pear.its1.assembled.fastq -o merge.pear.head.txt
+    bin/FAST/fast.py -nucl_freq -i merge.pear.its1.assembled.fastq -o merge.pear.tail.txt -tail
 
 ### Check point 3:
 
