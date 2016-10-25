@@ -208,7 +208,7 @@ This is where you can use any method you prefer to assign taxonomy to the OTUs. 
 
 We can now align our OTU sequences to the UNITE database using VSEARCH. What i output using the `--userout` optin is "Name of OTU + Aligned UNITE record + Length of OTU sequences + Length of OTU sequences aligned to reference + Similarity".
 
-bin/vsearch --usearch_global rep_seq.fasta -db database/sh_general_release_dynamic_s_22.08.2016.fasta --userout taxa.vsearch.txt --userfields query+target+ql+pairs+id --id 0.6
+    bin/vsearch --usearch_global rep_seq.fasta -db database/sh_general_release_dynamic_s_22.08.2016.fasta --userout taxa.vsearch.txt --userfields query+target+ql+pairs+id --id 0.6
 
 Using the alignment score, I usually filer based on the percentage of alignment query length and similar to keep OTUs that are likely to be in Fungal Kingdom. Using the following command, any OTU that align more than 70% of its sequences to a reference with a similarity higher than 75% were kept. I picked these threshold based on the paper of [Tedersoo et al. 2015](http://mycokeys.pensoft.net/articles.php?id=4852).
     
