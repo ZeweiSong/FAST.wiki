@@ -4,7 +4,7 @@ I have complied two example data set for a quick trial of FAST. The data set con
 
 Here is the [pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS1-Pipeline-Using-Both-Reads) for processing the ITS1 data.
 
-Here is a similar pipeline for processing the ITS2 data.
+Here is a similar [pipeline](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS2-Pipeline-Using-Both-Reads) for processing the ITS2 data.
 
 Both pipelines are now using pair-end merge instead of Read1 data. I have explain the reason for using pair-end merge in [this page](https://github.com/ZeweiSong/FAST/wiki/How-good-is-the-pair-end-merge%3F).
 
