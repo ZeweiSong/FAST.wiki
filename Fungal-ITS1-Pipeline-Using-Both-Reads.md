@@ -6,9 +6,9 @@ I have highlighted several _**check points**_ in this pipeline. These check poin
 
 You can download my example dataset for testing. This data set contains six soil samples from Cedar Creek, MN, USA, each contains 20,000 sequences randomly picked from the raw file. These samples were sequenced for both ITS1 and ITS2 region using MiSeq 300 bp PE runs.
 
-    wget https://github.com/ZeweiSong/FAST_example/archive/v1.0.tar.gz
-    tar xf v1.0.tar.gz
-    mv FAST_example-1.0/ITS1/* ./
+    wget https://github.com/ZeweiSong/FAST_example/archive/v1.1.tar.gz
+    tar xf v1.1.tar.gz
+    mv FAST_example-1.1/ITS1/* ./
 
 The Read1 and Read2 files are in the two folders.
 
