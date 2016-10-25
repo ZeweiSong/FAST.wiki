@@ -79,8 +79,8 @@ Download the latest release of UNITE database. You may want to check their resou
 ## 6. The example data set
 I have complied several small data sets for quick testing of the FAST pipeline. You can download the latest data set here (https://github.com/ZeweiSong/FAST_example/releases), or using this command:
 
-    wget https://github.com/ZeweiSong/FAST_example/archive/v1.0.tar.gz
-    tar -xvf v1.0.tar.gz
+    wget https://github.com/ZeweiSong/FAST_example/archive/v1.1.tar.gz
+    tar -xvf v1.1.tar.gz
 
 In the folder FAST_example-1.0 there are several mini data set.
 
