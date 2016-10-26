@@ -39,7 +39,7 @@ Some pipelines prefer to process individual file before merge them into one.  I 
 
 ## 2. Trim off sequencing primers.
 
-The two sequences used here are the universal sequencing primers from Illumina, remember to change them if you are using a different protocol (check with your agent). You can check UMGC's detailed protocol [here](http://www.nature.com/protocolexchange/protocols/4831). We are trying to detect and remove Read2 sequencing primer from all Read1 sequences, and vice versa.
+The two sequences used here are the universal sequencing primers from Illumina, remember to change them if you are using a different protocol (check with your agent). You can check UMGC's detailed protocol [here](http://www.nature.com/protocolexchange/protocols/4831). We are trying to detect and remove Read2 sequencing primer from all Read1 sequences, and vice versa. Here we ask cutadapt to keep sequences longer than 50bp in both Reads, otherwise it will keep all sequences even if they are zero in length. This is important for PEAR, our pair-end merger, since PEAR cannot recognize zero length sequence. 
 
     cutadapt -a CTGTCTCTTATACACATCTCCGAGCCCACGAGAC -A CTGTCTCTTATACACATCTGACGCTGCCGACGA -o read1.cut.fastq -p read2.cut.fastq read1.fastq read2.fastq -m 50
 
