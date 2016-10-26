@@ -41,7 +41,7 @@ Some pipelines prefer to process individual file before merge them into one.  I 
 
 The two sequences used here are the universal sequencing primers from Illumina, remember to change them if you are using a different protocol (check with your agent). You can check UMGC's detailed protocol [here](http://www.nature.com/protocolexchange/protocols/4831). We are trying to detect and remove Read2 sequencing primer from all Read1 sequences, and vice versa.
 
-    cutadapt -a CTGTCTCTTATACACATCTCCGAGCCCACGAGAC -A CTGTCTCTTATACACATCTGACGCTGCCGACGA -o read1.cut.fastq -p read2.cut.fastq read1.fastq read2.fastq
+    cutadapt -a CTGTCTCTTATACACATCTCCGAGCCCACGAGAC -A CTGTCTCTTATACACATCTGACGCTGCCGACGA -o read1.cut.fastq -p read2.cut.fastq read1.fastq read2.fastq -m 50
 
 ### Check point 1:
 Take a look at the cutadapt output. 62.7% of Read1 sequences contains part of the Read2 sequencing primer. This means that 62.7% of the Read1 sequences actually cover the full length of our targeted amplicon (ITS1 in this example). Ideally, we should have the same proportion of Read2 sequences contain Read1 sequencing primer, but we have less due to the lower quality of Read2 sequences. There is also a detail report on the positions where the adapters are cut following this summary. Copy any output you think is necessary to your log file.
