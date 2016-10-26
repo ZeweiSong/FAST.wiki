@@ -39,7 +39,7 @@ Some pipelines prefer to process individual file before merge them into one.  I 
 
 The two sequences used here are the universal sequencing primers from Illumina, remember to change them if you are using a different protocol (check with your agent). You can check UMGC's detailed protocol [here](http://www.nature.com/protocolexchange/protocols/4831). We are trying to detect and remove Read2 sequencing primer from all Read1 sequences, and vice versa.
 
-    cutadapt -a CTGTCTCTTATACACATCTCCGAGCCCACGAGAC -A CTGTCTCTTATACACATCTGACGCTGCCGACGA -o read1.cut.fastq -p read2.cut.fastq read1.fastq read2.fastq
+    cutadapt -a CTGTCTCTTATACACATCTCCGAGCCCACGAGAC -A CTGTCTCTTATACACATCTGACGCTGCCGACGA -o read1.cut.fastq -p read2.cut.fastq read1.fastq read2.fastq -m 50
 
 ### Check point 1:
 Take a look at the cutadapt output. Only 1.8% of Read1 sequences contains part of the Read2 sequencing primer. And about 2.2% Read2 sequences contains part of the Read1 sequencing primer. This is different than what we saw in the [ITS1 data](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS1-Pipeline-Using-Both-Reads#2-trim-off-sequencing-primers), where more than half Read1 sequences contain adapter. This indicates that the ITS2 region in our samples are longer than that of ITS1 region.
