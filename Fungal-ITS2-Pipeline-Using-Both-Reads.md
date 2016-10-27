@@ -8,9 +8,9 @@ The only difference of this pipeline from the [ITS1 pipeline](https://github.com
 
 You can download my example dataset for testing the pipeline. This data set contains six soil samples from Cedar Creek, MN, USA, each contains 20,000 sequences randomly picked from the raw file. These samples were sequenced for both ITS1 and ITS2 region using MiSeq 300 bp PE runs.
 
-    wget https://github.com/ZeweiSong/FAST_example/archive/v1.1.tar.gz
-    tar xf v1.1.tar.gz
-    mv FAST_example-1.1/ITS2/* ./
+    wget https://github.com/ZeweiSong/FAST_example/archive/v1.2.tar.gz
+    tar xf v1.2.tar.gz
+    mv FAST_example-1.2/ITS2/* ./
 
 The Read1 and Read2 files are in the two folders.
 
