@@ -28,6 +28,8 @@ The script itself can also call Python, for example:
 
     bin/fast.py -generate_mapping -h
 
+There are two shell script inside the folder `pipeline`. These are the commands used in the pair-end merge pipeline for [ITS1](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS1-Pipeline-Using-Both-Reads) and [ITS2](https://github.com/ZeweiSong/FAST/wiki/Fungal-ITS2-Pipeline-Using-Both-Reads).
+
 ## 2. cutadapt
 
 Install cutadapt using pip. You can go to the installation instruction in the cutadapt webpage for more details (https://cutadapt.readthedocs.org/en/stable/index.html).
