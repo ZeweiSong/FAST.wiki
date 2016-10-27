@@ -25,7 +25,7 @@ Generate sample mapping files for both reads:
 
 ### Check point 0:
 
-Open the two mapping file and check the sample names. If you have use dash ("_") to name you sample, the sample names will not be automatically detected. You can change the first column to name your samples. Take a look at [thispage](https://github.com/ZeweiSong/FAST/wiki/How-is-sample-labeled%3F) on how sample is labeled in FAST.
+Open the two mapping file and check the sample names. If you have use dash ("_") to name you sample, the sample names will not be automatically detected. You can change the first column to name your samples. Take a look at [this page](https://github.com/ZeweiSong/FAST/wiki/How-is-sample-labeled%3F) on how sample is labeled in FAST.
 
 Add labels to all sequences. The label style is "LableName_Number". Number is consecutive number starting from 0 for each sample (file). This style is compatible with [Qiime](http://qiime.org/scripts/add_qiime_labels.html). You can use the `less` command to take a look at the new files.
 
