@@ -12,7 +12,7 @@ You can download my example dataset for testing. This data set contains six soil
 
     wget https://github.com/ZeweiSong/FAST_example/archive/v1.2.tar.gz
     tar xf v1.2.tar.gz
-    mv FAST_example-1.1/ITS1/* ./
+    mv FAST_example-1.2/ITS1/* ./
 
 The Read1 and Read2 files are in the two folders.
 
