@@ -78,8 +78,8 @@ The PCR primer we used for this data set are ITS1F and ITS2. So after these prim
 
 We can first get a consensus of the frequency of nucleotide from head and tail:
 
-    bin/FAST/fast.py -nucl_freq -i merge.pear.its1.assembled.fastq -o merge.pear.head.txt
-    bin/FAST/fast.py -nucl_freq -i merge.pear.its1.assembled.fastq -o merge.pear.tail.txt -tail
+    bin/FAST/fast.py -nucl_freq -i merge.pear.assembled.fastq -o merge.pear.head.txt
+    bin/FAST/fast.py -nucl_freq -i merge.pear.assembled.fastq -o merge.pear.tail.txt -tail
 
 ### Check point 3:
 
@@ -91,7 +91,7 @@ Tail sequence (5.8S in reverse complement with degenerated bases): `AACTTTCAACAA
 
 We first trim off the head using 5' anchor in cutadapt, only sequences with the SSU head were kept:
 
-    bin/cutadapt -g ^CTTGGTCATTTAGAGGAAGTAAAAGTCGTAACAAGGTTTCCGTAGGTGAACCTGCGGAAGGATCATT -o merge.pear.its1.cut_f.fastq merge.pear.its1.assembled.fastq --discard-untrimmed
+    bin/cutadapt -g ^CTTGGTCATTTAGAGGAAGTAAAAGTCGTAACAAGGTTTCCGTAGGTGAACCTGCGGAAGGATCATT -o merge.pear.cut_f.fastq merge.pear.assembled.fastq --discard-untrimmed
 
 ### Check point 4:
 
@@ -103,7 +103,7 @@ We have 99.3% sequences left. If you have to discard too many sequences, try to 
 
 We then trim off the tail from the previous file, and also only kept sequences with the 5.8S tail (set as 3' anchor). Similar to the 5' primer, try to lower error tolerant if you don't get a decent amount of sequences.
 
-    cutadapt -a AACTTTCAACAACGGATCTCTTGGYTCTSGCATCGATGAAGAACGCAGC$ -o merge.pear.its1.cut_fr.fastq merge.pear.its1.cut_f.fastq --discard-untrimmed
+    cutadapt -a AACTTTCAACAACGGATCTCTTGGYTCTSGCATCGATGAAGAACGCAGC$ -o merge.pear.cut_fr.fastq merge.pear.cut_f.fastq --discard-untrimmed
 
     Total reads processed:                 112,920
     Reads with adapters:                   110,982 (98.3%)
@@ -113,7 +113,7 @@ We then trim off the tail from the previous file, and also only kept sequences w
 
 We can now filter the FASTQ file with max expected error (<1):
    
-    bin/vsearch --fastq_filter merge.pear.its1.cut_fr.fastq --fastq_maxee 1 --fastaout merge.pear.its1.maxee1.fasta --fasta_width 0
+    bin/vsearch --fastq_filter merge.pear.cut_fr.fastq --fastq_maxee 1 --fastaout merge.pear.maxee1.fasta --fasta_width 0
 
 Since the pair-end merge correct many sequencing errors, we only discard 0.89% sequences.
 
@@ -126,7 +126,7 @@ HiSeq data with shorter read length (250 bp versus 300 bp in MiSeq) will contain
 
 Let's dereplicate the sequences so only unique sequence were kept:
 
-    bin/FAST/fast.py -dereplicate -i merge.pear.its1.maxee1.fasta -o raw.qc.derep -t 4
+    bin/FAST/fast.py -dereplicate -i merge.pear.maxee1.fasta -o raw.qc.derep -t 4
 
 Two files will be generated:
 
