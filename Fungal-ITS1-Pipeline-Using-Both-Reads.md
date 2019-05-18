@@ -158,7 +158,7 @@ Now we can use the new dereplicated map to pick a new sequence file, and add a s
 
 One last step before clustering OTU, let's check for chimeras. I prefer reference chimera checking since it can be done using multiple CPUs. For small dataset, de novo chimera checking is also possible, but as far as I tested, at this point, we don't have many chimera left due to the previous quality controls:
 
-    vsearch --uchime_denovo raw.qc.derep.size2.fasta --nonchimeras raw.qc.derep.size2.uchime.fasta    
+    vsearch --uchime_denovo raw.qc.derep.size2.fasta --nonchimeras raw.qc.derep.size2.uchime.fasta --sizeout --fasta_width 0
     #bin/vsearch --uchime_ref raw.qc.derep.size2.fasta --nonchimeras raw.qc.derep.size2.uchime.fasta --db database/sh_general_release_dynamic_22.08.2016.fasta --sizeout --fasta_width 0 --thread 4
 
 Here the `-sizeout` option will add a size annotation to each sequence (`;size=XXX`). This is require by VSEARCH for chimera checking and OTU clustering.
