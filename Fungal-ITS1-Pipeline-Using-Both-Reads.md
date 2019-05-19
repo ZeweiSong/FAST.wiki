@@ -221,7 +221,7 @@ We can now align our OTU sequences to the UNITE database using VSEARCH. What i o
 
 Using the alignment score, I usually filer based on the percentage of alignment query length and similar to keep OTUs that are likely to be in Fungal Kingdom. Using the following command, any OTU that align more than 70% of its sequences to a reference with a similarity higher than 75% were kept. I picked these threshold based on the paper of [Tedersoo et al. 2015](http://mycokeys.pensoft.net/articles.php?id=4852).
     
-    fast.py -assign_taxonomy -otu otu_table.txt -tax taxa.vsearch.txt -o otu_table.taxa.txt -score -min_match 75 -match_length 0.70 -pident 97
+    bin/FAST/fast.py -assign_taxonomy -otu otu_table.txt -tax taxa.vsearch.txt -o otu_table.taxa.txt -score -min_match 75 -match_length 0.70 -pident 97
 
 ## 9. Rarefy the OTU table.
 Let's take a look at the sequencing depth and OTU count again for each sample:
