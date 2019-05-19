@@ -221,19 +221,7 @@ We can now align our OTU sequences to the UNITE database using VSEARCH. What i o
 
 Using the alignment score, I usually filer based on the percentage of alignment query length and similar to keep OTUs that are likely to be in Fungal Kingdom. Using the following command, any OTU that align more than 70% of its sequences to a reference with a similarity higher than 75% were kept. I picked these threshold based on the paper of [Tedersoo et al. 2015](http://mycokeys.pensoft.net/articles.php?id=4852).
     
-    bin/FAST/fast.py -filter_taxonomy -i taxa.vsearch.txt -op taxa.vsearch.fungi.txt -match_length 0.7 -pident 75
-
-We can now discard all OTUs that are likely not fungi from our OTU table:
-
-    bin/FAST/fast.py -assign_taxonomy -otu otu_table.txt -tax taxa.vsearch.fungi.txt -o otu_table.fungi.txt -remove_unassigned
-
-From all fungal OTUs, keep the taxonomy with simialrity larger than 0.97. This is a very stringent filtering, you can lower the value if you want to include more assignment. 
-    
-    bin/FAST/fast.py -filter_taxonomy -i taxa.vsearch.fungi.txt -op taxa.vsearch.species.txt -match_length 0 -pident 97
-
-Assign taxa to those OTUs pass the simialrity threshold for species, the others will be "no_hit". You can also attach all matching score to the OTU table by using `-scores` option.
-
-    bin/FAST/fast.py -assign_taxonomy -otu otu_table.fungi.txt -tax taxa.vsearch.species.txt -o otu_table.taxa.txt
+    fast.py -assign_taxonomy -otu otu_table.txt -tax taxa.vsearch.txt -o otu_table.taxa.txt -score -min_match 75 -match_length 0.70 -pident 97
 
 ## 9. Rarefy the OTU table.
 Let's take a look at the sequencing depth and OTU count again for each sample:
